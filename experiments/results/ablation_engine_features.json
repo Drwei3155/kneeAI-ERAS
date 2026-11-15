@@ -1,0 +1,470 @@
+{
+  "meta": {
+    "purpose": "pure-ML control + permutation importance using the ENGINE's own feature construction",
+    "why": "train_correction_model.py builds omega/alpha from the RAW angle with np.gradient, whereas biomech_engine.py:1396-1421 builds them from the FILTERED/smoothed angle series. Training and inference therefore used different motion features.",
+    "train_splits": [
+      "AB06_split2",
+      "AB06_split3",
+      "AB06_split4"
+    ],
+    "eval_splits": [
+      "AB06_split0",
+      "AB06_split1"
+    ],
+    "n_train_trials": 358,
+    "n_eval_trials": 97,
+    "n_train_frames": 156592,
+    "n_eval_frames": 49196,
+    "n_eval_frames_kept": 49196,
+    "feature_names": [
+      "angle",
+      "sin(angle)",
+      "cos(angle)",
+      "omega",
+      "|omega|",
+      "omega*sign(angle)",
+      "alpha",
+      "hip_angle",
+      "ankle_angle",
+      "angle*omega/100",
+      "M_net",
+      "GRF/100",
+      "omega_direction",
+      "sin(2*angle)",
+      "vel_pos"
+    ],
+    "physics_feature_indices": [
+      10,
+      11
+    ],
+    "split_seed": 42,
+    "n_perm_repeats": 10
+  },
+  "physics_baseline": {
+    "rmse": 51.56777348126601,
+    "mae": 37.08740843446176,
+    "bias": 32.86267887491598,
+    "r_est_gt": 0.08449612273982607,
+    "r_corr_resid": NaN,
+    "n_frames": 49002,
+    "wai_mean": 0.10742872536158775,
+    "wai_sd": 0.17909097711851898,
+    "ols_slope_median": 0.47810288124342293,
+    "peak_est_mean": 142.34227896133896,
+    "peak_gt_mean": 75.90879137352938
+  },
+  "published_model": {
+    "rmse": 21.91399905797495,
+    "mae": 15.897984204249342,
+    "bias": -0.8131097736927052,
+    "r_est_gt": 0.2049537808756049,
+    "r_corr_resid": 0.8347279070653253,
+    "n_frames": 49002,
+    "wai_mean": 0.16415206512152858,
+    "wai_sd": 0.17267114141397283,
+    "ols_slope_median": 0.14240594334637183,
+    "peak_est_mean": 34.286854804429915,
+    "peak_gt_mean": 75.90879137352938
+  },
+  "model_A_full_features": {
+    "rmse": 21.859455024472744,
+    "mae": 15.877725209890448,
+    "bias": -0.9556962263413847,
+    "r_est_gt": 0.21544633579156558,
+    "r_corr_resid": 0.8355826004189029,
+    "n_frames": 49002,
+    "wai_mean": 0.1777752910975974,
+    "wai_sd": 0.18638178846350753,
+    "ols_slope_median": 0.14628005862680493,
+    "peak_est_mean": 35.96914072753271,
+    "peak_gt_mean": 75.90879137352938
+  },
+  "model_B_pure_ml": {
+    "rmse": 26.60009991600299,
+    "mae": 20.468020032805672,
+    "bias": -0.9258688689161244,
+    "r_est_gt": 0.23659606170321448,
+    "r_corr_resid": 0.7438564778790747,
+    "n_frames": 49002,
+    "wai_mean": 0.2476591382701664,
+    "wai_sd": 0.2632782332838375,
+    "ols_slope_median": 0.30688183409626413,
+    "peak_est_mean": 71.30645393525867,
+    "peak_gt_mean": 75.90879137352938
+  },
+  "constant_predictor": {
+    "rmse": 21.754235265381826,
+    "mae": 15.369197530805957,
+    "bias": 4.454486111291433e-16,
+    "r_est_gt": -0.0024152701126645675,
+    "r_corr_resid": 0.8381405368467624,
+    "n_frames": 49002,
+    "wai_mean": 3.123480113932634e-16,
+    "wai_sd": 1.4297523345401753e-15,
+    "ols_slope_median": 0.0,
+    "peak_est_mean": 5.113270564668478,
+    "peak_gt_mean": 75.90879137352938,
+    "note": "est = mean(reference) (constant, contains no waveform information). If a constant beats a model on RMSE, RMSE is dominated by systematic bias and cannot index waveform accuracy.",
+    "const_value": 5.113270564668468
+  },
+  "rmse_vs_waveform_caveat": {
+    "constant_predictor_rmse": 21.754235265381826,
+    "model_A_rmse": 21.859455024472744,
+    "constant_beats_model_A_on_rmse": true,
+    "constant_wai": 3.123480113932634e-16,
+    "model_A_wai": 0.1777752910975974,
+    "interpretation": "pooled RMSE is dominated by the systematic 39 N.m bias of the uncorrected physical model, so a near-constant predictor attains low RMSE without any waveform information. RMSE must therefore be reported alongside WAI, per-trial OLS slope and peak amplitude."
+  },
+  "pure_ml_control": {
+    "delta_rmse_B_minus_A": 4.740644891530245,
+    "delta_rmse_pct": 21.68693083255213,
+    "delta_mae": 4.590294822915224,
+    "physics_features_zeroed": [
+      "M_net",
+      "GRF/100"
+    ]
+  },
+  "permutation_importance_holdout_split": [
+    {
+      "feature": "omega*sign(angle)",
+      "index": 5,
+      "is_physics": false,
+      "dRMSE_mean": 0.0,
+      "dRMSE_sd": 0.0
+    },
+    {
+      "feature": "sin(angle)",
+      "index": 1,
+      "is_physics": false,
+      "dRMSE_mean": -0.0003250281202689109,
+      "dRMSE_sd": 0.0
+    },
+    {
+      "feature": "omega_direction",
+      "index": 12,
+      "is_physics": false,
+      "dRMSE_mean": -0.004507685164433539,
+      "dRMSE_sd": 0.0013304771180755728
+    },
+    {
+      "feature": "cos(angle)",
+      "index": 2,
+      "is_physics": false,
+      "dRMSE_mean": -0.13297595273841373,
+      "dRMSE_sd": 0.0044410896493264265
+    },
+    {
+      "feature": "omega",
+      "index": 3,
+      "is_physics": false,
+      "dRMSE_mean": -0.3094980671493623,
+      "dRMSE_sd": 0.02360390723279712
+    },
+    {
+      "feature": "angle*omega/100",
+      "index": 9,
+      "is_physics": false,
+      "dRMSE_mean": -0.7488434566754745,
+      "dRMSE_sd": 0.030305299945787807
+    },
+    {
+      "feature": "sin(2*angle)",
+      "index": 13,
+      "is_physics": false,
+      "dRMSE_mean": -1.4087018849694473,
+      "dRMSE_sd": 0.03333894750284606
+    },
+    {
+      "feature": "vel_pos",
+      "index": 14,
+      "is_physics": false,
+      "dRMSE_mean": -1.4546332495304288,
+      "dRMSE_sd": 0.028250019349453506
+    },
+    {
+      "feature": "GRF/100",
+      "index": 11,
+      "is_physics": true,
+      "dRMSE_mean": -1.4733336410573117,
+      "dRMSE_sd": 0.04363660162598648
+    },
+    {
+      "feature": "angle",
+      "index": 0,
+      "is_physics": false,
+      "dRMSE_mean": -2.1941384853101913,
+      "dRMSE_sd": 0.02806076104839864
+    },
+    {
+      "feature": "|omega|",
+      "index": 4,
+      "is_physics": false,
+      "dRMSE_mean": -2.444707482226968,
+      "dRMSE_sd": 0.04999663873775865
+    },
+    {
+      "feature": "alpha",
+      "index": 6,
+      "is_physics": false,
+      "dRMSE_mean": -2.867243673918379,
+      "dRMSE_sd": 0.08033772930589515
+    },
+    {
+      "feature": "hip_angle",
+      "index": 7,
+      "is_physics": false,
+      "dRMSE_mean": -5.016603587927563,
+      "dRMSE_sd": 0.08333683981933598
+    },
+    {
+      "feature": "ankle_angle",
+      "index": 8,
+      "is_physics": false,
+      "dRMSE_mean": -5.151429194066786,
+      "dRMSE_sd": 0.07724784120226225
+    },
+    {
+      "feature": "M_net",
+      "index": 10,
+      "is_physics": true,
+      "dRMSE_mean": -36.9090876112172,
+      "dRMSE_sd": 0.32115005630983595
+    }
+  ],
+  "permutation_importance_fit_subset": [
+    {
+      "feature": "omega*sign(angle)",
+      "index": 5,
+      "is_physics": false,
+      "dRMSE_mean": 0.0,
+      "dRMSE_sd": 0.0
+    },
+    {
+      "feature": "sin(angle)",
+      "index": 1,
+      "is_physics": false,
+      "dRMSE_mean": -0.0001355180108095766,
+      "dRMSE_sd": 1.4526476235137291e-05
+    },
+    {
+      "feature": "omega_direction",
+      "index": 12,
+      "is_physics": false,
+      "dRMSE_mean": -0.0030051339139504306,
+      "dRMSE_sd": 0.0003122909448232871
+    },
+    {
+      "feature": "cos(angle)",
+      "index": 2,
+      "is_physics": false,
+      "dRMSE_mean": -0.11613950638273707,
+      "dRMSE_sd": 0.0026208155958341696
+    },
+    {
+      "feature": "omega",
+      "index": 3,
+      "is_physics": false,
+      "dRMSE_mean": -0.38977691011528537,
+      "dRMSE_sd": 0.0036450950257311777
+    },
+    {
+      "feature": "angle*omega/100",
+      "index": 9,
+      "is_physics": false,
+      "dRMSE_mean": -0.836489522544839,
+      "dRMSE_sd": 0.00672203169411835
+    },
+    {
+      "feature": "GRF/100",
+      "index": 11,
+      "is_physics": true,
+      "dRMSE_mean": -1.5297542221372282,
+      "dRMSE_sd": 0.015450972076369009
+    },
+    {
+      "feature": "sin(2*angle)",
+      "index": 13,
+      "is_physics": false,
+      "dRMSE_mean": -1.546846886332403,
+      "dRMSE_sd": 0.018026937770577494
+    },
+    {
+      "feature": "vel_pos",
+      "index": 14,
+      "is_physics": false,
+      "dRMSE_mean": -1.6792097855904078,
+      "dRMSE_sd": 0.02174303803452821
+    },
+    {
+      "feature": "angle",
+      "index": 0,
+      "is_physics": false,
+      "dRMSE_mean": -2.1718212840073177,
+      "dRMSE_sd": 0.018251641310901148
+    },
+    {
+      "feature": "|omega|",
+      "index": 4,
+      "is_physics": false,
+      "dRMSE_mean": -2.622004425829926,
+      "dRMSE_sd": 0.021505464538774458
+    },
+    {
+      "feature": "alpha",
+      "index": 6,
+      "is_physics": false,
+      "dRMSE_mean": -3.016397911744404,
+      "dRMSE_sd": 0.038766688935288084
+    },
+    {
+      "feature": "hip_angle",
+      "index": 7,
+      "is_physics": false,
+      "dRMSE_mean": -5.166787215626101,
+      "dRMSE_sd": 0.021430613540449547
+    },
+    {
+      "feature": "ankle_angle",
+      "index": 8,
+      "is_physics": false,
+      "dRMSE_mean": -5.442273478030121,
+      "dRMSE_sd": 0.03459134776381077
+    },
+    {
+      "feature": "M_net",
+      "index": 10,
+      "is_physics": true,
+      "dRMSE_mean": -37.14567147962158,
+      "dRMSE_sd": 0.06378965706651628
+    }
+  ],
+  "permutation_importance_eval_subject": [
+    {
+      "feature": "omega",
+      "index": 3,
+      "is_physics": false,
+      "dRMSE_mean": 0.0036008035882840518,
+      "dRMSE_sd": 0.004944356693800436
+    },
+    {
+      "feature": "sin(angle)",
+      "index": 1,
+      "is_physics": false,
+      "dRMSE_mean": 0.0,
+      "dRMSE_sd": 0.0
+    },
+    {
+      "feature": "omega*sign(angle)",
+      "index": 5,
+      "is_physics": false,
+      "dRMSE_mean": 0.0,
+      "dRMSE_sd": 0.0
+    },
+    {
+      "feature": "omega_direction",
+      "index": 12,
+      "is_physics": false,
+      "dRMSE_mean": -0.0034050769193576967,
+      "dRMSE_sd": 0.0008652832566903653
+    },
+    {
+      "feature": "cos(angle)",
+      "index": 2,
+      "is_physics": false,
+      "dRMSE_mean": -0.014130523265710338,
+      "dRMSE_sd": 0.0016122702060953047
+    },
+    {
+      "feature": "vel_pos",
+      "index": 14,
+      "is_physics": false,
+      "dRMSE_mean": -0.016111799620799516,
+      "dRMSE_sd": 0.012526662948626921
+    },
+    {
+      "feature": "GRF/100",
+      "index": 11,
+      "is_physics": true,
+      "dRMSE_mean": -0.041191173595999685,
+      "dRMSE_sd": 0.01393973542669372
+    },
+    {
+      "feature": "angle*omega/100",
+      "index": 9,
+      "is_physics": false,
+      "dRMSE_mean": -0.07637154896692558,
+      "dRMSE_sd": 0.007087318602748734
+    },
+    {
+      "feature": "hip_angle",
+      "index": 7,
+      "is_physics": false,
+      "dRMSE_mean": -0.4007277611124014,
+      "dRMSE_sd": 0.02114716093844882
+    },
+    {
+      "feature": "ankle_angle",
+      "index": 8,
+      "is_physics": false,
+      "dRMSE_mean": -0.4029568174798591,
+      "dRMSE_sd": 0.02047297202823358
+    },
+    {
+      "feature": "sin(2*angle)",
+      "index": 13,
+      "is_physics": false,
+      "dRMSE_mean": -0.47667017916419496,
+      "dRMSE_sd": 0.010735095010030763
+    },
+    {
+      "feature": "angle",
+      "index": 0,
+      "is_physics": false,
+      "dRMSE_mean": -0.6261082955118716,
+      "dRMSE_sd": 0.021281725996356343
+    },
+    {
+      "feature": "|omega|",
+      "index": 4,
+      "is_physics": false,
+      "dRMSE_mean": -0.869102338550223,
+      "dRMSE_sd": 0.02057847755546303
+    },
+    {
+      "feature": "alpha",
+      "index": 6,
+      "is_physics": false,
+      "dRMSE_mean": -1.1169937412589686,
+      "dRMSE_sd": 0.01550930673046237
+    },
+    {
+      "feature": "M_net",
+      "index": 10,
+      "is_physics": true,
+      "dRMSE_mean": -23.720911594527852,
+      "dRMSE_sd": 0.0868996107510841
+    }
+  ],
+  "permutation_importance_meta": {
+    "primary": "held-out 10% of the training corpus (not used for fitting)",
+    "secondary": "fit subset (includes memorisation; reported for contrast)",
+    "tertiary": "held-out subject domain split0+1 (feature distribution shift applies)",
+    "n_repeats": 10,
+    "n_fit_frames": 125274,
+    "n_holdout_frames": 15658
+  },
+  "reproduction_check": {
+    "engine_corrected_pooled_rmse": 24.5330820636429,
+    "paper_pooled_rmse": 24.533,
+    "engine_corrected_trial_rmse_mean": 26.778559113069264,
+    "engine_corrected_trial_rmse_sd": 7.375793593775703,
+    "engine_corrected_trial_n": 97,
+    "paper_trial_level": {
+      "mean": 26.779,
+      "sd": 7.376,
+      "n": 97
+    },
+    "reconstructed_published_model_pooled_rmse": 21.91399905797495,
+    "all_match": true
+  }
+}

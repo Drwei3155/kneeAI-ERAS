@@ -1,0 +1,91 @@
+{
+ "aggregate": {
+  "knee_angle_r": {
+   "engine": {
+    "n_trials": 530,
+    "n_frames": 274678,
+    "rmse_mean": 0.078,
+    "rmse_std": 0.0806,
+    "mae_mean": 0.0329,
+    "r_mean": 0.999971,
+    "icc_mean": 1.0,
+    "pct05_mean": 99.4
+   },
+   "ref21": {
+    "n_trials": 530,
+    "n_frames": 274678,
+    "rmse_mean": 0.1125,
+    "rmse_std": 0.0885,
+    "mae_mean": 0.0563,
+    "r_mean": 0.999954,
+    "icc_mean": 1.0,
+    "pct05_mean": 99.1
+   }
+  },
+  "ankle_angle_r": {
+   "engine": {
+    "n_trials": 530,
+    "n_frames": 274678,
+    "rmse_mean": 0.1107,
+    "rmse_std": 0.0993,
+    "mae_mean": 0.0514,
+    "r_mean": 0.999802,
+    "icc_mean": 0.999998,
+    "pct05_mean": 99.1
+   },
+   "ref21": {
+    "n_trials": 530,
+    "n_frames": 274678,
+    "rmse_mean": 0.2003,
+    "rmse_std": 0.1166,
+    "mae_mean": 0.109,
+    "r_mean": 0.99954,
+    "icc_mean": 0.999995,
+    "pct05_mean": 96.6
+   }
+  },
+  "hip_flexion_r": {
+   "engine": {
+    "n_trials": 530,
+    "n_frames": 274678,
+    "rmse_mean": 0.147,
+    "rmse_std": 0.2088,
+    "mae_mean": 0.0554,
+    "r_mean": 0.999346,
+    "icc_mean": 0.999997,
+    "pct05_mean": 98.7
+   },
+   "ref21": {
+    "n_trials": 530,
+    "n_frames": 274678,
+    "rmse_mean": 0.1927,
+    "rmse_std": 0.2469,
+    "mae_mean": 0.0844,
+    "r_mean": 0.999022,
+    "icc_mean": 0.999995,
+    "pct05_mean": 98.1
+   }
+  }
+ },
+ "n_trials": 530,
+ "n_frames": 274678,
+ "claim": {
+  "knee_angle_r": [
+   0.12,
+   0.11,
+   0.9999
+  ],
+  "ankle_angle_r": [
+   0.22,
+   0.13,
+   0.9994
+  ],
+  "hip_flexion_r": [
+   0.21,
+   0.3,
+   0.9981
+  ]
+ },
+ "engine_savgol_window": "wl = max(5, min(11, n))  [core/biomech_engine.py L1211]",
+ "paper_claimed_window": "21 samples (~100 ms @ 200 Hz)"
+}

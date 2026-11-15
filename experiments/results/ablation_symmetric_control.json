@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "purpose": "symmetric (physics-only) control + train-serving feature skew",
+    "physics_feature_indices": [
+      10,
+      11
+    ],
+    "kinematic_feature_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14
+    ],
+    "split_seed": 42,
+    "eval_frames_used": 49002
+  },
+  "no_ml_physics_baseline": {
+    "rmse": 51.56777348126601,
+    "mae": 37.08740843446176,
+    "bias": 32.86267887491598,
+    "r_corr_resid": NaN,
+    "r_est_gt": 0.08449612273982607
+  },
+  "step_B_kinematic_only": {
+    "rmse": 26.56652138466164,
+    "mae": 20.370300122368768,
+    "bias": -0.8461042986104003,
+    "r_corr_resid": 0.744362733155796,
+    "r_est_gt": 0.236251044479398
+  },
+  "step_C_physics_only": {
+    "rmse": 22.839815265692053,
+    "mae": 17.56348118814944,
+    "bias": -0.5894781537680311,
+    "r_corr_resid": 0.8219197032633625,
+    "r_est_gt": 0.027963956735117732
+  },
+  "step_A_all_features": {
+    "rmse": 21.958207730819453,
+    "mae": 15.958615356905462,
+    "bias": -1.3703061509775405,
+    "r_corr_resid": 0.8342716654378763,
+    "r_est_gt": 0.20737939919992904
+  },
+  "increments": {
+    "physics_over_kinematic_A_minus_B_Nm": -4.608313653842188,
+    "physics_over_kinematic_pct_of_B": -17.34631940372453,
+    "kinematic_over_physics_A_minus_C_Nm": -0.8816075348726002,
+    "kinematic_over_physics_pct_of_C": -3.859959131091892,
+    "physics_only_vs_kinematic_only_Nm": -3.726706118969588
+  },
+  "train_serving_skew": {}
+}

@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "purpose": "effect of also applying the ROM 20-85 deg filter used by the GBM training set (run_final_analysis.py applies only peak < 150 N·m)",
+    "method": "exact recomputation from per-trial rmse and n_frames: pooled MSE = sum(mse_t * n_t) / sum(n_t)"
+  },
+  "subjects": {
+    "AB06": {
+      "n_rom_excluded": 0,
+      "identical": true
+    },
+    "AB07": {
+      "note": "no all_splits_summary.csv; ROM unavailable"
+    },
+    "AB09": {
+      "n_rom_excluded": 0,
+      "identical": true
+    },
+    "AB10": {
+      "n_rom_excluded": 1,
+      "excluded_trials": [
+        {
+          "split": "AB10_split1",
+          "trial": "trial_15",
+          "n_frames": 1998,
+          "rmse_phys": 13.759292032102886,
+          "rmse_gbm": 4.914731634554991
+        }
+      ],
+      "all_trials": {
+        "n_trials": 87,
+        "pooled_rmse_phys": 55.1175,
+        "pooled_rmse_gbm": 23.3409,
+        "trial_rmse_mean_phys": 57.6063,
+        "trial_rmse_mean_gbm": 27.2942
+      },
+      "rom_filtered": {
+        "n_trials": 86,
+        "pooled_rmse_phys": 56.2255,
+        "pooled_rmse_gbm": 23.8191,
+        "trial_rmse_mean_phys": 58.1161,
+        "trial_rmse_mean_gbm": 27.5544
+      },
+      "delta_pct_gbm": {
+        "pooled_rmse_phys": 2.01,
+        "pooled_rmse_gbm": 2.049,
+        "trial_rmse_mean_phys": 0.885,
+        "trial_rmse_mean_gbm": 0.953
+      }
+    },
+    "AB11": {
+      "n_rom_excluded": 0,
+      "identical": true
+    },
+    "AB12": {
+      "n_rom_excluded": 0,
+      "identical": true
+    },
+    "AB13": {
+      "n_rom_excluded": 0,
+      "excluded_trials": [],
+      "all_trials": {
+        "n_trials": 100,
+        "pooled_rmse_phys": 38.4596,
+        "pooled_rmse_gbm": 19.13,
+        "trial_rmse_mean_phys": 38.6018,
+        "trial_rmse_mean_gbm": 21.9663
+      },
+      "rom_filtered": {
+        "n_trials": 100,
+        "pooled_rmse_phys": 38.4596,
+        "pooled_rmse_gbm": 19.13,
+        "trial_rmse_mean_phys": 38.6018,
+        "trial_rmse_mean_gbm": 21.9663
+      },
+      "delta_pct_gbm": {
+        "pooled_rmse_phys": 0.0,
+        "pooled_rmse_gbm": 0.0,
+        "trial_rmse_mean_phys": 0.0,
+        "trial_rmse_mean_gbm": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "AB06": {
+  "n_trials_checked": 97,
+  "n_trials_total": 97,
+  "mean_peak_grf_N": 947.5,
+  "claimed_peak_gt_mean_N": 934.9,
+  "diff_N": 12.6,
+  "diff_pct": 1.348,
+  "body_weight_N": 733.8
+ },
+ "AB07": {
+  "n_trials_checked": 95,
+  "n_trials_total": 95,
+  "mean_peak_grf_N": 727.24,
+  "claimed_peak_gt_mean_N": 725.0,
+  "diff_N": 2.24,
+  "diff_pct": 0.31,
+  "body_weight_N": 539.6
+ }
+}

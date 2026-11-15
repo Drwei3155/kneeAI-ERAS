@@ -1,0 +1,259 @@
+{
+  "AB06_gate": {
+    "items": [
+      {
+        "name": "trial 数",
+        "expected": 97,
+        "measured": 97,
+        "rel_err_pct": 0.0,
+        "pass": true
+      },
+      {
+        "name": "评估帧数",
+        "expected": 49002,
+        "measured": 49002,
+        "rel_err_pct": 0.0,
+        "pass": true
+      },
+      {
+        "name": "pooled frame-level RMSE（校正后）",
+        "expected": 24.533,
+        "measured": 24.5331,
+        "rel_err_pct": 0.0004,
+        "pass": true
+      },
+      {
+        "name": "逐 trial RMSE 均值（校正后）",
+        "expected": 26.78,
+        "measured": 26.7786,
+        "rel_err_pct": 0.0052,
+        "pass": true
+      },
+      {
+        "name": "逐 trial RMSE SD（校正后）",
+        "expected": 7.38,
+        "measured": 7.3758,
+        "rel_err_pct": 0.0569,
+        "pass": true
+      },
+      {
+        "name": "mean within-trial ICC(2,1)（校正后）",
+        "expected": 0.144,
+        "measured": 0.1436,
+        "rel_err_pct": 0.2778,
+        "pass": true
+      },
+      {
+        "name": "within-trial ICC(2,1) SD（校正后）",
+        "expected": 0.151,
+        "measured": 0.1514,
+        "rel_err_pct": 0.2649,
+        "pass": true
+      },
+      {
+        "name": "mean of per-trial r（校正后；表 2 的 0.226）",
+        "expected": 0.226,
+        "measured": 0.2264,
+        "rel_err_pct": 0.177,
+        "pass": true
+      },
+      {
+        "name": "per-trial r 的 SD（校正后；表 2 的 0.208）",
+        "expected": 0.208,
+        "measured": 0.2082,
+        "rel_err_pct": 0.0962,
+        "pass": true
+      },
+      {
+        "name": "pooled frame-level r（校正后；真池化 0.1358）",
+        "expected": 0.1358,
+        "measured": 0.1358,
+        "rel_err_pct": 0.0,
+        "pass": true
+      },
+      {
+        "name": "pooled frame-level RMSE（未校正）",
+        "expected": 51.57,
+        "measured": 51.5678,
+        "rel_err_pct": 0.0043,
+        "pass": true
+      },
+      {
+        "name": "逐 trial RMSE 均值（未校正）",
+        "expected": 53.22,
+        "measured": 53.2207,
+        "rel_err_pct": 0.0013,
+        "pass": true
+      },
+      {
+        "name": "逐 trial RMSE SD（未校正）",
+        "expected": 15.53,
+        "measured": 15.5275,
+        "rel_err_pct": 0.0161,
+        "pass": true
+      },
+      {
+        "name": "mean of per-trial r（未校正；表 2 的 0.283）",
+        "expected": 0.283,
+        "measured": 0.2833,
+        "rel_err_pct": 0.106,
+        "pass": true
+      },
+      {
+        "name": "pooled frame-level r（未校正；真池化 0.0845）",
+        "expected": 0.0845,
+        "measured": 0.0845,
+        "rel_err_pct": 0.0,
+        "pass": true
+      },
+      {
+        "name": "常数预测器 pooled RMSE",
+        "expected": 21.75,
+        "measured": 21.7542,
+        "rel_err_pct": 0.0193,
+        "pass": true
+      },
+      {
+        "name": "两参数仿射 pooled RMSE（论文消融口径）",
+        "expected": 21.996,
+        "measured": 21.996,
+        "rel_err_pct": 0.0,
+        "pass": true
+      },
+      {
+        "name": "重训 GBM pooled RMSE（论文消融口径）",
+        "expected": 21.958,
+        "measured": 21.9582,
+        "rel_err_pct": 0.0009,
+        "pass": true
+      },
+      {
+        "name": "两参数复现误差（= 0.2% 口径）",
+        "expected": 0.172,
+        "measured": 0.172,
+        "rel_err_pct": null,
+        "abs_diff_pp": 0.0,
+        "pass": true,
+        "note": "论文 0.2% = |22.00 - 21.96| / 21.96，来自 ablation_linear_baseline.py （训练帧拟合仿射、重训 GBM 对照 A，留出帧评估）。见 verify_affine_02pct.py。"
+      }
+    ],
+    "all_pass": true,
+    "tolerance_rel_pct": 0.5
+  },
+  "affine_02pct": {
+    "meta": {
+      "script": "experiments/verify_affine_02pct.py",
+      "purpose": "reproduce the paper's 0.2% claim = two-parameter OLS on M_net matches the full 15-feature GBM within 0.2% on the 49,002 held-out AB06 frames",
+      "cache": "experiments\\results\\_engine_feature_cache.npz",
+      "split_seed": 42,
+      "protocol": "fit affine (2 params) and retrain GBM on the same 90% training subset (Ftr[tr_idx]); evaluate both on held-out split0+1 frames with GT != 0; reconstruction path Mraw + prediction (NO engine clip)",
+      "why_not_engine_path": "BiomechEngine clips the correction to [-torq_max_ham/2, +torq_max_quad/2] (biomech_engine.py:1427; AB06: -93.5 N·m), which the ablation reconstruction omits. The published headline 24.533/26.78 come from the clipped engine path; 22.00/21.96 come from the unclipped reconstruction path."
+    },
+    "reproduced": {
+      "l1_rmse_paper": 21.996,
+      "l1_rmse_measured": 21.996,
+      "gbm_rmse_paper": 21.958,
+      "gbm_rmse_measured": 21.9582,
+      "delta_pct": 0.172
+    },
+    "paper_delta_pct": 0.172,
+    "pipeline_comparison": {
+      "published_model_unclipped_rmse": 21.914,
+      "published_model_engine_clipped_rmse": 24.5331,
+      "affine_insample_rmse": 21.6764,
+      "affine_vs_published_unclipped_pct": -1.084,
+      "affine_vs_engine_clipped_pct": -11.644,
+      "output_distance_affine_vs_published_Nm": 9.318,
+      "output_distance_pct_of_published_rmse": 42.5
+    },
+    "n_frames_evaluated": 49002,
+    "all_pass": true,
+    "elapsed_s": 1.6
+  },
+  "AB07_replication": {
+    "items": [
+      {
+        "name": "n_trials",
+        "paper": 95,
+        "measured": 95,
+        "rel_err_pct": 0.0,
+        "abs_diff": 0,
+        "pass": true
+      },
+      {
+        "name": "n_frames",
+        "paper": 56297,
+        "measured": 56297,
+        "rel_err_pct": 0.0,
+        "abs_diff": 0,
+        "pass": true
+      },
+      {
+        "name": "trial_rmse_phys_mean",
+        "paper": 30.91,
+        "measured": 30.9094,
+        "rel_err_pct": 0.002,
+        "abs_diff": 0.0006,
+        "pass": true
+      },
+      {
+        "name": "trial_rmse_phys_sd",
+        "paper": 9.09,
+        "measured": 9.086,
+        "rel_err_pct": 0.044,
+        "abs_diff": 0.004,
+        "pass": true
+      },
+      {
+        "name": "trial_rmse_gbm_mean",
+        "paper": 19.51,
+        "measured": 19.508,
+        "rel_err_pct": 0.01,
+        "abs_diff": 0.002,
+        "pass": true
+      },
+      {
+        "name": "trial_rmse_gbm_sd",
+        "paper": 4.52,
+        "measured": 4.5167,
+        "rel_err_pct": 0.073,
+        "abs_diff": 0.0033,
+        "pass": true
+      },
+      {
+        "name": "peak_est_phys_Nm",
+        "paper": 85.6,
+        "measured": 85.63,
+        "rel_err_pct": 0.035,
+        "abs_diff": 0.03,
+        "pass": true
+      },
+      {
+        "name": "peak_ref_Nm",
+        "paper": 62.8,
+        "measured": 62.82,
+        "rel_err_pct": 0.032,
+        "abs_diff": 0.02,
+        "pass": true
+      },
+      {
+        "name": "icc21_gbm_mean",
+        "paper": -0.046,
+        "measured": -0.0455,
+        "rel_err_pct": null,
+        "abs_diff": 0.0005,
+        "pass": true
+      },
+      {
+        "name": "trial_r_gbm_mean",
+        "paper": -0.049,
+        "measured": -0.0492,
+        "rel_err_pct": null,
+        "abs_diff": 0.0002,
+        "pass": true
+      }
+    ],
+    "all_pass": true,
+    "note": "AB07 主口径（55 kg/165 cm/女，无 ROM 过滤）"
+  }
+}

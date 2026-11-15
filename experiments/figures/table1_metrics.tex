@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Multi-Level Validation Summary}
+\label{tab:validation}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Validation Tier & Metric & Value & N \\
+\midrule
+\textbf{Tier 1} & Knee RMSE & 0.122 $\pm$ 0.106 \circ$ & 208 trials \\
+Kinematic Fidelity & ICC(2,1) & 1.0000 $\pm$ 0.0000 & 96,107 frames \\
+& Pearson r & 0.9999 $\pm$ 0.0004 & \\\\
+\midrule
+\textbf{Tier 2} & Knee RMSE & 26.8 N·m & 97 trials \\
+Torque Validation & MAE & 20.7 N·m & 49,002 frames \\
+& Pearson r & 0.226 (p < 0.001) & \\
+& Bland-Altman Bias & 1.8 N·m & \\
+\midrule
+\textbf{Tier 3} & Quadriceps Index & 75.2/100 & \\\\
+Clinical Norms & Hamstring Index & 71.7/100 & \\\\
+& Composite & 71.7/100 & Liu 2025 (n=2,208) \\\\
+\bottomrule
+\end{tabular}
+\end{table}

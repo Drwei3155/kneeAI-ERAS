@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "issue": "The paper's within-trial 'WAI' is not ICC(2,1); its error term is divided by n and it omits the between-subject mean square, so it increases with trial length.",
+    "paper_formula": "msb=vx+vy+db^2; msw=2*(vx+vy-2cov)/n; (msb-msw)/(msb+msw)",
+    "standard_formula": "ICC(2,1)=(MSR-MSE)/(MSR+(k-1)MSE+k(MSC-MSE)/n)"
+  },
+  "AB06_gbm": {
+    "n_trials": 97,
+    "mean_frames": 505.17525773195877,
+    "wai_paper_mean": 0.9926329057486428,
+    "wai_paper_sd": 0.004705046968713563,
+    "icc21_mean": 0.14360521855829764,
+    "icc21_sd": 0.15135487998864397
+  },
+  "length_dependence_single_trial": [
+    {
+      "n": 50,
+      "wai_paper": 0.9811807570746769,
+      "icc21": 0.7431319093276758
+    },
+    {
+      "n": 100,
+      "wai_paper": 0.9838359765138721,
+      "icc21": 0.5241202120382994
+    }
+  ],
+  "length_dependence_mean": [
+    {
+      "n": 50,
+      "wai_paper": 0.979064630236586,
+      "icc21": 0.16845352665259394,
+      "n_trials": 97
+    },
+    {
+      "n": 100,
+      "wai_paper": 0.9842509662401864,
+      "icc21": 0.23565101893445606,
+      "n_trials": 97
+    }
+  ],
+  "AB07_conditions": {
+    "AB06 params, physical": {
+      "n_trials": 95,
+      "mean_frames": 592.6,
+      "wai_paper_mean": 0.9953505388285068,
+      "wai_paper_sd": 0.0028574052501243135,
+      "icc21_mean": 0.03622557841778477,
+      "icc21_sd": 0.09702707871774696
+    },
+    "AB06 params, +GBM": {
+      "n_trials": 95,
+      "mean_frames": 592.6,
+      "wai_paper_mean": 0.9877721338198071,
+      "wai_paper_sd": 0.009944676120997522,
+      "icc21_mean": -0.006741616781245666,
+      "icc21_sd": 0.18856332181222665
+    },
+    "AB07 params, physical": {
+      "n_trials": 95,
+      "mean_frames": 592.6,
+      "wai_paper_mean": 0.9935503424882944,
+      "wai_paper_sd": 0.005082155310187054,
+      "icc21_mean": 0.054973356803254936,
+      "icc21_sd": 0.1473160425200797
+    },
+    "AB07 params, +GBM": {
+      "n_trials": 95,
+      "mean_frames": 592.6,
+      "wai_paper_mean": 0.9871110275996349,
+      "wai_paper_sd": 0.010521822074228426,
+      "icc21_mean": -0.04547079211652056,
+      "icc21_sd": 0.22544767187971085
+    }
+  }
+}

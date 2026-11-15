@@ -1,0 +1,37 @@
+{
+  "total_trials": 733,
+  "walking_trials": 390,
+  "walking_splits": [
+    "AB07_split0",
+    "AB07_split2",
+    "AB07_split1",
+    "AB07_split3",
+    "AB07_split5"
+  ],
+  "per_split": {
+    "AB07_split0": {
+      "total": 58,
+      "walking": 51
+    },
+    "AB07_split1": {
+      "total": 54,
+      "walking": 39
+    },
+    "AB07_split2": {
+      "total": 191,
+      "walking": 97
+    },
+    "AB07_split3": {
+      "total": 209,
+      "walking": 81
+    },
+    "AB07_split4": {
+      "total": 86,
+      "walking": 0
+    },
+    "AB07_split5": {
+      "total": 135,
+      "walking": 122
+    }
+  }
+}

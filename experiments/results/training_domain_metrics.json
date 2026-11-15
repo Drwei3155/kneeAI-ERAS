@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "purpose": "Recompute the training-domain / validation-subset / held-out metrics quoted in main.tex:156 and document how the 'factor of 4.1' is obtained.",
+    "script": "experiments/recompute_training_domain_metrics.py",
+    "training_code_path": "experiments/train_correction_model.py (load_and_process_trial)",
+    "train_splits": [
+      "AB06_split2",
+      "AB06_split3",
+      "AB06_split4"
+    ],
+    "eval_splits": [
+      "AB06_split0",
+      "AB06_split1"
+    ],
+    "split_rule": "train_test_split(X, y, test_size=0.10, random_state=42); the 10% subset is a random FRAME subset, not a trial-level split",
+    "model": "HistGradientBoostingRegressor(max_iter=200, max_depth=6, learning_rate=0.05, min_samples_leaf=5, l2_regularization=0.1, early_stopping=True, validation_fraction=0.1, n_iter_no_change=15, random_state=42)",
+    "filters": {
+      "max_peak_torque_Nm": 150,
+      "rom_deg": [
+        20,
+        85
+      ],
+      "activity": "level-ground walking (treadmill/ramp excluded by path keyword; AB06 trial dirs carry no activity label, see report)"
+    },
+    "published_model_untouched": "core\\models\\gbm_correction_heldout.pkl",
+    "retrained_model_path": "experiments\\results\\_tmp_retrain\\gbm_correction_retrain_splits234.pkl"
+  },
+  "training_scale": {
+    "n_trials": 358,
+    "n_frames": 156592,
+    "paper_n_trials": 358,
+    "paper_n_frames": 156592,
+    "trials_match": true,
+    "frames_match": true,
+    "n_validation_frames": 15660,
+    "n_fit_frames": 140932
+  },
+  "training_domain": {
+    "r": 0.925471914314585,
+    "rmse": 18.520266042049663,
+    "definition": "pooled Pearson r and RMSE between predicted residual and true residual, over all 156,592 frames",
+    "paper_r": 0.926,
+    "paper_rmse": 18.52,
+    "matches": true,
+    "reproduced_by_training_script": {
+      "training_r": 0.925471914314585,
+      "training_rmse": 18.520266042049663
+    }
+  },
+  "validation_subset": {
+    "r": 0.9223868277815541,
+    "rmse": 18.969795667976715,
+    "definition": "same statistics on the held-out 10% random frame subset (15,660 frames)",
+    "paper_r": 0.922,
+    "paper_rmse": 18.97,
+    "matches": true,
+    "reproduced_by_training_script": {
+      "validation_r": 0.9223868277815541,
+      "validation_rmse": 18.969795667976715
+    }
+  },
+  "heldout_domain": {
+    "n_trials": 97,
+    "n_frames_used": 49002,
+    "pooled_rmse": 24.5330820636429,
+    "pooled_r_est_gt": 0.1358310470493352,
+    "trial_rmse_mean": 26.778559113069264,
+    "trial_rmse_sd": 7.375793593775703,
+    "trial_rmse_n": 97,
+    "mean_per_trial_r": 0.22638765293943855,
+    "sd_per_trial_r": 0.2082499647024868,
+    "uncorrected_pooled_rmse": 51.56777348126601,
+    "source": "recomputed from experiments/results/_engine_feature_cache.npz (engine-corrected output of gbm_correction_heldout.pkl)",
+    "paper_values": {
+      "mean_per_trial_r": 0.226,
+      "trial_rmse_mean": 26.78,
+      "pooled_rmse": 24.533
+    },
+    "note": "the paper's r = 0.226 is the MEAN OF PER-TRIAL Pearson r, and 26.78 is the MEAN OF PER-TRIAL RMSE; neither is the pooled frame-level statistic (pooled r = 0.1358, pooled RMSE = 24.533). The training-domain r = 0.926 is a pooled frame-level correlation of residual predictions."
+  },
+  "amplitude_correlation_ratio_4_1": {
+    "paper_expression": "0.926 / 0.226",
+    "value_from_paper_numbers": 4.092920353982301,
+    "value_from_recomputed_numbers": 4.0879964180827475,
+    "rounded": 4.1,
+    "matches_paper": true,
+    "caveat": "the numerator and denominator are NOT the same statistic: 0.926 is a pooled frame-level correlation between predicted and true RESIDUAL, whereas 0.226 is the mean of per-trial correlations between estimated and reference MOMENT. The ratio is arithmetically correct for those two numbers but compares different quantities.",
+    "like_for_like_alternatives": {
+      "pooled_r_train_over_pooled_r_heldout": 6.813404846820066,
+      "residual_r_train_over_residual_r_heldout": 1.1087108822901235,
+      "mean_per_trial_r_train_over_mean_per_trial_r_heldout": 3.218891456141631,
+      "note": "residual r on the held-out domain (0.8347) is taken from experiments/results/ablation_engine_features.json (published_model.r_corr_resid)"
+    }
+  },
+  "training_domain_like_for_like": {
+    "pooled_r_est_gt": 0.7727434900298045,
+    "mean_per_trial_r_est_gt": 0.7287172818227156,
+    "sd_per_trial_r_est_gt": 0.2071111568277453,
+    "n_trials": 358,
+    "note": "computed with est = M_net + predicted residual and GT = M_net + true residual, i.e. on the same footing as the held-out per-trial statistics"
+  },
+  "provenance_test_22_85_raw_feature_path": {
+    "hypothesis": "22.85 N·m was computed on the OLDER (raw-feature) training path rather than on the engine-feature path that produced 36.91 / 5.15",
+    "model_M_net_dRMSE": -38.006267782468555,
+    "sum_13_kinematic_dRMSE": -20.492044380067465,
+    "matches_22_85": false,
+    "per_feature": [
+      {
+        "feature": "sin(angle)",
+        "index": 1,
+        "is_physics": false,
+        "dRMSE_mean": 1.0906233809038213e-05,
+        "dRMSE_sd": 4.069207649267559e-05
+      },
+      {
+        "feature": "omega*sign(omega)",
+        "index": 5,
+        "is_physics": false,
+        "dRMSE_mean": 0.0,
+        "dRMSE_sd": 0.0
+      },
+      {
+        "feature": "omega_direction",
+        "index": 12,
+        "is_physics": false,
+        "dRMSE_mean": 0.0,
+        "dRMSE_sd": 0.0
+      },
+      {
+        "feature": "cos(angle)",
+        "index": 2,
+        "is_physics": false,
+        "dRMSE_mean": -0.09941594599619705,
+        "dRMSE_sd": 0.00966290088979562
+      },
+      {
+        "feature": "omega",
+        "index": 3,
+        "is_physics": false,
+        "dRMSE_mean": -0.3797490917371249,
+        "dRMSE_sd": 0.015010771350305447
+      },
+      {
+        "feature": "angle*omega/100",
+        "index": 9,
+        "is_physics": false,
+        "dRMSE_mean": -0.5980729833161454,
+        "dRMSE_sd": 0.020212009476027755
+      },
+      {
+        "feature": "GRF/100",
+        "index": 11,
+        "is_physics": true,
+        "dRMSE_mean": -1.0631453723388664,
+        "dRMSE_sd": 0.027090597968977507
+      },
+      {
+        "feature": "alpha",
+        "index": 6,
+        "is_physics": false,
+        "dRMSE_mean": -1.2276736485411663,
+        "dRMSE_sd": 0.04364792113702567
+      },
+      {
+        "feature": "vel_pos",
+        "index": 14,
+        "is_physics": false,
+        "dRMSE_mean": -1.4028560513973887,
+        "dRMSE_sd": 0.043271125802419916
+      },
+      {
+        "feature": "sin(2*angle)",
+        "index": 13,
+        "is_physics": false,
+        "dRMSE_mean": -1.7377090972967029,
+        "dRMSE_sd": 0.040242688082161145
+      },
+      {
+        "feature": "angle",
+        "index": 0,
+        "is_physics": false,
+        "dRMSE_mean": -1.831938453754017,
+        "dRMSE_sd": 0.05954197263474641
+      },
+      {
+        "feature": "|omega|",
+        "index": 4,
+        "is_physics": false,
+        "dRMSE_mean": -2.3730165082400374,
+        "dRMSE_sd": 0.03855205509749023
+      },
+      {
+        "feature": "hip_angle",
+        "index": 7,
+        "is_physics": false,
+        "dRMSE_mean": -4.81362879180589,
+        "dRMSE_sd": 0.04072263034887263
+      },
+      {
+        "feature": "ankle_angle",
+        "index": 8,
+        "is_physics": false,
+        "dRMSE_mean": -6.027994714216604,
+        "dRMSE_sd": 0.05718811887800964
+      },
+      {
+        "feature": "M_net",
+        "index": 10,
+        "is_physics": true,
+        "dRMSE_mean": -38.006267782468555,
+        "dRMSE_sd": 0.29532228758883505
+      }
+    ]
+  },
+  "elapsed_s": 8.67873501777649
+}

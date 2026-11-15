@@ -1,0 +1,26 @@
+# 论文分析脚本依赖清单（独立于根目录 requirements.txt）
+#
+# 根目录 requirements.txt 是 PySide6 桌面应用的依赖，缺分析脚本核心包
+# （pandas / scikit-learn），且为 UTF-16 编码。本文件专供复现论文数字使用。
+#
+# ⚠️ 关键：scikit-learn 版本必须与训练 gbm_correction_heldout.pkl 时一致，
+# 否则 pickle 反序列化报错（此前在 WSL 遇过 CyHalfSquaredError / 属性不匹配）。
+# 建议用「原训练环境」执行  pip freeze > requirements-analysis.lock.txt  锁定精确版本。
+
+# ── 数值计算（版本继承自根 requirements.txt）──────────────
+numpy==1.24.4
+scipy==1.10.1
+matplotlib==3.7.5
+
+# ── 分析脚本直接 import、但根 requirements.txt 缺失 ──────
+pandas>=1.5            # run_final_analysis.py / train_correction_model.py 均 import pandas
+scikit-learn>=1.2      # 版本敏感！train_correction_model.py import GradientBoostingRegressor
+                       # 加载 gbm_correction_heldout.pkl 时 sklearn 版本必须与训练时一致
+
+# ── 仅 b3d 读取 / GRF 验证需要（WSL 环境，Windows venv 无此包）──
+nimblephysics          # 读取 .b3d：extract_all_ab06_trials.py / grf_validation.py
+
+# 说明：
+#  - 主分析（run_final_analysis.py）在 Windows .venv 运行，无需 nimblephysics。
+#  - extract / grf_validation 需读原始 .b3d，在 WSL 安装 nimblephysics 后运行。
+#  - 脚本内 ICC(2,1) / WAI 均为手写实现，不依赖 pingouin。

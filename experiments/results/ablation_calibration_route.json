@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "purpose": "test whether a single per-subject calibration can replace the GBM correction",
+    "n_trials": 97,
+    "n_frames_paper_mask": 49002,
+    "gbm_pooled_rmse_reference": 24.533,
+    "gbm_trial_rmse_reference": 26.779,
+    "ml_retrain_rmse_reference": 21.958
+  },
+  "baseline_uncorrected": {
+    "pooled_rmse": 51.56777348126601
+  },
+  "Q1_global_oracle": {
+    "two_param": {
+      "alpha": 0.05230039205323107,
+      "beta": 3.1271135203845337,
+      "pooled_rmse": 21.676437944271747
+    },
+    "scale_only": {
+      "alpha": 0.09665481949625974,
+      "pooled_rmse": 21.78025450346249
+    },
+    "gbm_reference_pooled_rmse": 24.533,
+    "improvement_vs_uncorrected_pct": 57.96514667799929
+  },
+  "Q2_leave_one_trial_out": {
+    "calibrated_2param_pooled_rmse": 21.780851677661715,
+    "mvic_scale_only_pooled_rmse": 21.81385919731149,
+    "gbm_pooled_rmse": 24.533,
+    "ml_retrain_pooled_rmse": 21.958,
+    "alpha_mean": 0.05230967429954775,
+    "alpha_sd": 0.0019453613693368175,
+    "beta_mean": 3.1265840443551025,
+    "beta_sd": 0.18535646550399862
+  },
+  "Q3_alpha_stability": {
+    "n_trials": 97,
+    "alpha_mean": 0.21124524277278728,
+    "alpha_sd": 0.2634968414102903,
+    "alpha_cv_pct": 124.73504158089098,
+    "alpha_min": -0.19788255623430331,
+    "alpha_max": 0.970899785121278,
+    "alpha_p25": 0.03532746832481027,
+    "alpha_p75": 0.36652238626704403,
+    "beta_mean": -6.469291576673247,
+    "beta_sd": 22.595911607861783,
+    "per_trial_selfcal_rmse_mean": 16.89271156702103,
+    "per_trial_selfcal_rmse_sd": 6.731115193394894
+  },
+  "Q3b_fixed_median_alpha": {
+    "alpha": 0.05178621544629414,
+    "pooled_rmse": 21.903644239325814
+  },
+  "conclusion": {
+    "oracle_beats_gbm": true,
+    "loo_beats_gbm": true,
+    "alpha_cv_pct": 124.73504158089098
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "script": "experiments/verify_affine_02pct.py",
+    "purpose": "reproduce the paper's 0.2% claim = two-parameter OLS on M_net matches the full 15-feature GBM within 0.2% on the 49,002 held-out AB06 frames",
+    "cache": "experiments\\results\\_engine_feature_cache.npz",
+    "split_seed": 42,
+    "protocol": "fit affine (2 params) and retrain GBM on the same 90% training subset (Ftr[tr_idx]); evaluate both on held-out split0+1 frames with GT != 0; reconstruction path Mraw + prediction (NO engine clip)",
+    "why_not_engine_path": "BiomechEngine clips the correction to [-torq_max_ham/2, +torq_max_quad/2] (biomech_engine.py:1427; AB06: -93.5 N·m), which the ablation reconstruction omits. The published headline 24.533/26.78 come from the clipped engine path; 22.00/21.96 come from the unclipped reconstruction path."
+  },
+  "reproduced": {
+    "l1_rmse_paper": 21.996,
+    "l1_rmse_measured": 21.996,
+    "gbm_rmse_paper": 21.958,
+    "gbm_rmse_measured": 21.9582,
+    "delta_pct": 0.172
+  },
+  "paper_delta_pct": 0.172,
+  "pipeline_comparison": {
+    "published_model_unclipped_rmse": 21.914,
+    "published_model_engine_clipped_rmse": 24.5331,
+    "affine_insample_rmse": 21.6764,
+    "affine_vs_published_unclipped_pct": -1.084,
+    "affine_vs_engine_clipped_pct": -11.644,
+    "output_distance_affine_vs_published_Nm": 9.318,
+    "output_distance_pct_of_published_rmse": 42.5
+  },
+  "n_frames_evaluated": 49002,
+  "all_pass": true,
+  "elapsed_s": 1.6
+}

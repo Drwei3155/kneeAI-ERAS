@@ -1,0 +1,24 @@
+{
+  "n_trials": 97,
+  "n_frames": 49196,
+  "peak_mean_N": 946.823401382289,
+  "peak_sd_N": 117.24955831367356,
+  "peak_median_N": 947.184326171875,
+  "per_split": {
+    "AB06_split0": {
+      "n_trials": 51,
+      "n_frames": 25272,
+      "excluded_peak": 2
+    },
+    "AB06_split1": {
+      "n_trials": 46,
+      "n_frames": 23924,
+      "excluded_peak": 11
+    }
+  },
+  "reference_grf_validation_json": {
+    "peak_gt_mean_N": 934.9,
+    "n_trials": 97
+  },
+  "elapsed_s": 2.6
+}

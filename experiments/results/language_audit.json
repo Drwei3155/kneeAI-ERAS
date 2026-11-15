@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "words": 13756,
+    "sentences": 467,
+    "paragraphs": 79
+  },
+  "features": {
+    "em_dash": {
+      "count": 4,
+      "per_1000w": 0.3,
+      "note": "LLM 偏爱破折号插入语; 人类学术写作通常 1-3/1000 词"
+    },
+    "tricolon": {
+      "count": 5,
+      "per_1000w": 0.4,
+      "examples": [
+        "access cost travel",
+        "hamstrings gastrocnemius plantarflexor",
+        "151 185 84",
+        "hamstring gastrocnemius plantarflexor",
+        "151 185 84"
+      ]
+    },
+    "formulaic_contrast": {
+      "not_X_but_Y": 1,
+      "rather_than": 9,
+      "as_opposed_to": 0
+    },
+    "bloated_words": {
+      "total": 12,
+      "detail": {
+        "key": 8,
+        "robust": 2,
+        "highlight": 1,
+        "paradigm": 1
+      }
+    },
+    "paragraph_openers": {
+      "The": 23,
+      "We": 5,
+      "Tier": 5,
+      "All": 4,
+      "Kinematic": 3,
+      "A": 3,
+      "Because": 3,
+      "To": 3,
+      "As": 2,
+      "Knee": 1,
+      "Current": 1,
+      "Computational": 1
+    },
+    "self_referential": {
+      "to_our_knowledge": 1,
+      "it_is_worth_noting": 1,
+      "importantly": 0,
+      "interestingly": 0
+    },
+    "nominalisation": {
+      "count": 989,
+      "per_1000w": 71.9
+    },
+    "sentence_length": {
+      "n": 467,
+      "mean": 31.5,
+      "sd": 15.9,
+      "cv_pct": 50.6,
+      "note": "CV 偏低(<35%)提示句式过于均匀"
+    },
+    "paragraph_length": {
+      "n": 79,
+      "mean": 186.0,
+      "sd": 101.1
+    },
+    "wordiness": {
+      "the_fact_that": 0,
+      "in_order_to": 0,
+      "due_to_the_fact": 0,
+      "a_number_of": 0,
+      "in_terms_of": 1,
+      "with_respect_to": 0,
+      "it_is_important_to": 1
+    },
+    "passive_voice": {
+      "count": 197,
+      "per_1000w": 14.3
+    },
+    "colon_lists": 28
+  }
+}

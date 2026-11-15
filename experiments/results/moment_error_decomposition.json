@@ -1,0 +1,18 @@
+{
+  "n_trials": 38,
+  "recon_max_abs_diff": 6.551507075748518,
+  "rms": {
+    "gt": 25.442045559708834,
+    "inertial": 2.442101072085307,
+    "gravitational": 10.118618273596612,
+    "grf_term": 51.40031143626729,
+    "grf_term_signed_mean": 38.37256957936007
+  },
+  "peaks": {
+    "gt": 79.01851551287832,
+    "full_model": 138.26769701844813,
+    "without_grf_term": 18.629210850638405,
+    "full_overestimate_pct": 74.98139027417372,
+    "noGrf_overestimate_pct": -76.42424597611905
+  }
+}

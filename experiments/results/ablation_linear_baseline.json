@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "purpose": "test whether the GBM correction is essentially a compressive rescaling of M_net",
+    "eval_frames_used": 49002,
+    "split_seed": 42
+  },
+  "models": {
+    "L1_OLS_residual_on_Mnet": {
+      "rmse": 21.99598420707691,
+      "mae": 16.21852419803443,
+      "bias": 3.6157052735939916,
+      "r_corr_resid": 0.8381405368467619,
+      "r_est_gt": 0.08449612273982601,
+      "n_params": 2,
+      "coef": [
+        -0.9209777181721145
+      ],
+      "intercept": 5.728029658966086
+    },
+    "L2_OLS_residual_on_physics": {
+      "rmse": 22.212537427596015,
+      "mae": 16.437009779071712,
+      "bias": 2.635172547976838,
+      "r_corr_resid": 0.8320594448717327,
+      "r_est_gt": -0.0020615608751424564,
+      "n_params": 3,
+      "coef": [
+        -0.8902114318700296,
+        -1.0765954837852059
+      ],
+      "intercept": 9.489264922621409
+    },
+    "L3_OLS_residual_on_all15": {
+      "rmse": 19294443652.934822,
+      "mae": 179431537.4786174,
+      "bias": -3719025.606966762,
+      "r_corr_resid": -0.00290235764822468,
+      "r_est_gt": -0.005738600513282394,
+      "n_params": 16,
+      "note": "standardised; unscaled OLS on all 15 features is numerically unstable (condition number ~1e10)"
+    },
+    "L4_constant_offset_only": {
+      "rmse": 47.88956934026994,
+      "mae": 41.34674502056441,
+      "bias": -26.723234321788407,
+      "r_corr_resid": NaN,
+      "r_est_gt": 0.08449612273982604,
+      "n_params": 1
+    },
+    "GBM_full_model_A": {
+      "rmse": 21.958207730819453,
+      "mae": 15.958615356905462,
+      "bias": -1.3703061509775405,
+      "r_corr_resid": 0.8342716654378763,
+      "r_est_gt": 0.20737939919992904,
+      "n_params": "nonparametric (n_iter=200)"
+    }
+  },
+  "interpretation": {
+    "L1_slope": -0.9209777181721145,
+    "L1_intercept": 5.728029658966086,
+    "GBM_minus_L1_rmse": -0.03777647625745573,
+    "GBM_minus_L1_pct_of_L1": -0.17174260493104765
+  }
+}

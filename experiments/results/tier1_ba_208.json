@@ -1,0 +1,35 @@
+{
+ "knee_angle_r": {
+  "bias_mean": -0.00012,
+  "bias_sd": 0.00031,
+  "sd_mean": 0.08215,
+  "loa_lower": -0.16114,
+  "loa_upper": 0.16089,
+  "pct_lt_0_5": 99.43,
+  "pct_lt_1_0": 99.81,
+  "pct_lt_0_1": 95.46,
+  "n_trials": 208
+ },
+ "ankle_angle_r": {
+  "bias_mean": 1e-05,
+  "bias_sd": 0.00045,
+  "sd_mean": 0.12284,
+  "loa_lower": -0.24075,
+  "loa_upper": 0.24078,
+  "pct_lt_0_5": 99.05,
+  "pct_lt_1_0": 99.7,
+  "pct_lt_0_1": 88.25,
+  "n_trials": 208
+ },
+ "hip_flexion_r": {
+  "bias_mean": 0.0,
+  "bias_sd": 0.0004,
+  "sd_mean": 0.161,
+  "loa_lower": -0.31555,
+  "loa_upper": 0.31556,
+  "pct_lt_0_5": 98.82,
+  "pct_lt_1_0": 99.43,
+  "pct_lt_0_1": 91.52,
+  "n_trials": 208
+ }
+}

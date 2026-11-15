@@ -1,0 +1,68 @@
+{
+ "extraction_checks": [
+  {
+   "split": "AB06_split0",
+   "trial": "trial_0",
+   "n_csv": 111,
+   "n_b3d": 111,
+   "n_cols": 24,
+   "max_diff": 0.0,
+   "n_checked": 23,
+   "n_mismatch": 0
+  },
+  {
+   "split": "AB06_split0",
+   "trial": "trial_12",
+   "n_csv": 800,
+   "n_b3d": 800,
+   "n_cols": 24,
+   "max_diff": 0.0,
+   "n_checked": 23,
+   "n_mismatch": 0
+  },
+  {
+   "split": "AB06_split1",
+   "trial": "trial_0",
+   "n_csv": 1121,
+   "n_b3d": 1121,
+   "n_cols": 24,
+   "max_diff": 0.0,
+   "n_checked": 23,
+   "n_mismatch": 0
+  },
+  {
+   "split": "AB06_split1",
+   "trial": "trial_20",
+   "n_csv": 275,
+   "n_b3d": 275,
+   "n_cols": 24,
+   "max_diff": 0.0,
+   "n_checked": 23,
+   "n_mismatch": 0
+  }
+ ],
+ "structure": {
+  "frame_pair_ok": 110,
+  "frame_pair_bad": 0,
+  "cols_ok": 110,
+  "cols_bad": 0,
+  "col_count_dist": {
+   "24": 110
+  },
+  "ranges_deg": {
+   "knee_angle_r": [
+    0.0,
+    77.39277428072286
+   ],
+   "ankle_angle_r": [
+    -20.527983201168826,
+    30.0000002521989
+   ],
+   "hip_flexion_r": [
+    -28.837935739062186,
+    51.79418798779861
+   ]
+  },
+  "ranges_physiological_ok": true
+ }
+}

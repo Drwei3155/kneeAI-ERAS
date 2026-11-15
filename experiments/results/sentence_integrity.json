@@ -1,0 +1,137 @@
+{
+  "n_sentences": 500,
+  "issues": [
+    {
+      "type": "超长句 (63 词)",
+      "text": "Over 3.1 million primary and revision hip and knee arthroplasty procedures were captured by the American Joint Replacement Registry between 2012 and 2022, of which primary knee arthroplasty "
+    },
+    {
+      "type": "超长句 (74 词)",
+      "text": "The model used 15 input features: knee joint angle and its trigonometric transforms (sin, cos, sin-of-double-angle); angular velocity and acceleration; absolute angular velocity; velocity--p"
+    },
+    {
+      "type": "超长句 (56 词)",
+      "text": "The inclusion of hip and ankle kinematic context alongside angular accelerations allows the GBM to implicitly compensate for the absence of measured ground reaction forces (GRF) and unmodell"
+    },
+    {
+      "type": "超长句 (65 词)",
+      "text": "This threshold was selected because both the pipeline output and the reference derive from the same underlying IK solution, so any discrepancy arises solely from signal processing and not fr"
+    },
+    {
+      "type": "超长句 (59 词)",
+      "text": "(2025), which includes data from 2,208 healthy Chinese adults stratified by age decade and sex The published stratification comprises five age bands (20--29, 30--39, 40--49, 50--59, 60--69 y"
+    },
+    {
+      "type": "超长句 (59 词)",
+      "text": "Three feature-subset conditions were trained with identical hyperparameters, identical data, and the identical 90/10 split (random _state = 42) used by the primary model, so that the only di"
+    },
+    {
+      "type": "超长句 (58 词)",
+      "text": "We report feature importance on the training corpus and not on the AB06 held-out splits because the physical features undergo a distribution shift between those domains (mean 70.97 MATH 42.7"
+    },
+    {
+      "type": "超长句 (57 词)",
+      "text": "We interpret this as an amplitude-scaling limitation of an EMG-free model, not as a general property of Hill-type models: the same model class driven by measured EMG achieves an MATH of appr"
+    },
+    {
+      "type": "超长句 (56 词)",
+      "text": "Bland--Altman analysis on the pooled frame-level differences (Figure REF) yielded a mean bias of MATH 1.82 N MATH m (estimated minus reference; 95 % limits of agreement: [ MATH 46.1 N MATH m"
+    },
+    {
+      "type": "超长句 (57 词)",
+      "text": "The concordance between the estimated maximum capacity (P95.4 against healthy population norms) and the subject's healthy adult profile should therefore be read only as an internal consisten"
+    },
+    {
+      "type": "超长句 (69 词)",
+      "text": "First, the ratio is computed directly as the trial-peak flexor moment divided by the trial-peak extensor moment, and is therefore a by-product of two estimated quantities rather than an inde"
+    },
+    {
+      "type": "超长句 (127 词)",
+      "text": "The trial-to-trial standard deviation (coefficient of variation: 46 %) warrants note: this inter-trial variability likely reflects a combination of (a) variation in walking speed across tria"
+    },
+    {
+      "type": "超长句 (56 词)",
+      "text": "The gastrocnemius is a biarticular muscle that contributes measurably to knee flexion moment , yet without EMG-based activation timing, the static PCSA-weighted moment distribution in Stage "
+    },
+    {
+      "type": "超长句 (57 词)",
+      "text": "The difference between this baseline (31.46 N MATH m) and the primary Tier 2 result (26.78 N MATH m) reflects a procedural difference between batch and per-trial execution modes: specificall"
+    },
+    {
+      "type": "超长句 (57 词)",
+      "text": "The kinematic descriptors thus carry waveform information that the physical model's own output does not, while the physical output carries the amplitude scale; this is a more precise stateme"
+    },
+    {
+      "type": "超长句 (74 词)",
+      "text": "The RMSE of 26.78 N MATH m reported in Section REF is consequently better described as the accuracy of a rescaled physical model than as the accuracy of a hybrid physical-plus-learned model,"
+    },
+    {
+      "type": "超长句 (64 词)",
+      "text": "The within-trial ICC(2,1) fell from 0.055 to MATH 0.046, crossing zero; the frame-level Pearson MATH fell from 0.081 to MATH 0.049, reversing sign; the median per-trial OLS slope fell from 0"
+    },
+    {
+      "type": "超长句 (83 词)",
+      "text": "Across three tiers, the BiomechEngine pipeline demonstrated: (1) near-perfect kinematic processing fidelity (RMSE MATH 0.3 MATH , ICC MATH 1.000 for all joints), (2) torque estimates that ag"
+    },
+    {
+      "type": "超长句 (65 词)",
+      "text": "OpenCap Monocular estimates knee extension moments during sit-to-stand from a single smartphone video with a mean absolute error of 5.8 N MATH m and MATH = 0.64 against marker-based inverse "
+    },
+    {
+      "type": "超长句 (60 词)",
+      "text": "This redistribution reduces the average absolute error (RMSE) while simultaneously reducing the linear symmetry between estimated and reference values that Pearson MATH measures, because the"
+    },
+    {
+      "type": "超长句 (67 词)",
+      "text": "This mechanism accounts quantitatively for the three observations reported above: the reduction in RMSE, the simultaneous decrease in MATH (a fixed rescaling necessarily lowers the linear as"
+    },
+    {
+      "type": "超长句 (57 词)",
+      "text": "The physical backbone is not decorative: removing its two outputs from the correction model's feature set costs 4.61 N MATH m of RMSE (21.0 %), and permuting the physical model's estimated m"
+    },
+    {
+      "type": "超长句 (69 词)",
+      "text": "The combination of poor within-trial agreement and poor frame-level amplitude agreement, which we quantify here for an EMG-free formulation, is mechanistically consistent with the contrast b"
+    },
+    {
+      "type": "超长句 (71 词)",
+      "text": "Direct between-trial analyses (Figure REF) showed that the trial-mean moment across all frames exhibited no meaningful correlation with the reference ( MATH ), the trial-mean extensor moment"
+    },
+    {
+      "type": "超长句 (64 词)",
+      "text": "Every waveform-sensitive metric, however, moved in the opposite direction: within-trial ICC(2,1) fell from 0.055 to MATH 0.046, crossing zero; Pearson MATH fell from 0.081 to MATH 0.049, rev"
+    },
+    {
+      "type": "超长句 (74 词)",
+      "text": "While preparing this manuscript we found that the script which had produced the AB07 results supplied the AB06 anthropometric parameters (74.8 kg, 180 cm, male) to every subject regardless o"
+    },
+    {
+      "type": "超长句 (56 词)",
+      "text": "Second, per-trial activity labels were not preserved for AB06 during extraction, so level-ground walking was identified for that subject using the kinematic proxy filter described in Section"
+    },
+    {
+      "type": "超长句 (57 词)",
+      "text": "We verified in a supplementary analysis that using one trial to calibrate the scale for the remaining trials recovers pooled RMSE to 21.8 N MATH m, but that the optimal per-trial scale itsel"
+    },
+    {
+      "type": "重复词",
+      "text": "MATH MATH"
+    },
+    {
+      "type": "重复词",
+      "text": "MATH MATH"
+    },
+    {
+      "type": "重复词",
+      "text": "MATH MATH"
+    },
+    {
+      "type": "重复词",
+      "text": "MATH MATH"
+    },
+    {
+      "type": "重复词",
+      "text": "MATH MATH"
+    }
+  ]
+}

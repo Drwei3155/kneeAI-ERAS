@@ -1,0 +1,27 @@
+{
+ "trial": 0,
+ "n_frames": 10,
+ "outer_iters": 150,
+ "marker_rms_mm_independent": 12.447,
+ "marker_rms_mm_reference": 14.498,
+ "improvement_pct": 14.15,
+ "joint_agreement": {
+  "knee_angle_r": {
+   "rmse_deg": 2.2132,
+   "bias_deg": -2.1912,
+   "max_deg": 2.6483
+  },
+  "hip_flexion_r": {
+   "rmse_deg": 2.7949,
+   "bias_deg": -2.7814,
+   "max_deg": 3.1681
+  },
+  "ankle_angle_r": {
+   "rmse_deg": 0.1456,
+   "bias_deg": -0.1387,
+   "max_deg": 0.1935
+  }
+ },
+ "all_dof_max_deg": 12.0362,
+ "all_dof_median_deg": 0.9953
+}

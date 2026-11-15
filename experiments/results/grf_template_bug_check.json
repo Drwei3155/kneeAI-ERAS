@@ -1,0 +1,17 @@
+{
+  "trial": "trial_0",
+  "fps": 198.19819819819818,
+  "n_frames": 111,
+  "grf_method": "template",
+  "body_weight_N": 733.788,
+  "dominant_freq_Hz": 1.7855693531369206,
+  "period_ms": 560.0454545454546,
+  "period_frames": 111.00000000000001,
+  "expected_frames_if_simplified": 100,
+  "grf_min_BW": 0.31499999999999995,
+  "grf_max_BW": 1.155,
+  "frac_below_005BW": 0.0,
+  "uncorrected_peak_Nm": 113.6730886831917,
+  "uncorrected_peak_Nm_per_kg": 1.519693698973151,
+  "gt_peak_Nm_per_kg": 1.3503842801755963
+}

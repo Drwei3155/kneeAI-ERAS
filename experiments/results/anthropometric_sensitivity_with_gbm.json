@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "purpose": "Control condition for Supplementary S5: same anthropometric sweep but through the GBM-corrected pipeline, to test whether the manuscript's 4.2/8.3% and 1.8/3.6% could have come from the corrected rather than the uncorrected model.",
+    "script": "experiments/anthropometric_sensitivity_with_gbm.py",
+    "correction_model": "core\\models\\gbm_correction_heldout.pkl",
+    "baseline_subject": {
+      "weight": 74.8,
+      "height": 180.0,
+      "age": 28,
+      "gender": "男",
+      "weeks_post_op": 52.0,
+      "surgery_type": "其他"
+    },
+    "n_eval_trials": 97,
+    "mass_values_kg": [
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95
+    ],
+    "height_values_cm": [
+      160,
+      165,
+      170,
+      175,
+      180,
+      185,
+      190,
+      195
+    ],
+    "baseline": {
+      "weight_kg": 74.8,
+      "height_cm": 180.0,
+      "pooled_rmse": 24.5330820636429,
+      "n_frames": 49002,
+      "trial_rmse_mean": 26.778559113069264,
+      "trial_rmse_sd": 7.375793593775703
+    }
+  },
+  "mass_sweep_fixed_height_180": {
+    "conditions": [
+      23.45419951108328,
+      23.69038718972598,
+      23.948367432415207,
+      24.246157042018233,
+      24.552546519032205,
+      24.856278463053215,
+      25.22604819836117,
+      25.608412510278967,
+      26.046116506119642
+    ],
+    "mean": 24.625390374676428,
+    "sd": 0.8334864924081719,
+    "cv_pct": 3.3846630641246174,
+    "half_range": 1.2959584975181802,
+    "range": 2.5919169950363603,
+    "mean_abs_delta_vs_baseline": 0.7130232175510665,
+    "paper_values": {
+      "delta_Nm": 4.2,
+      "cv_pct": 8.3
+    }
+  },
+  "height_sweep_fixed_mass_74_8": {
+    "conditions": [
+      23.208269967940527,
+      23.488504458944448,
+      23.80083519914564,
+      24.150639698304346,
+      24.5330820636429,
+      24.95300208169365,
+      25.402358696736936,
+      25.879732692995535
+    ],
+    "mean": 24.427053107425497,
+    "sd": 0.8792200081617204,
+    "cv_pct": 3.5993699456708077,
+    "half_range": 1.335731362527504,
+    "range": 2.671462725055008,
+    "mean_abs_delta_vs_baseline": 0.7649907763417576,
+    "paper_values": {
+      "delta_Nm": 1.8,
+      "cv_pct": 3.6
+    }
+  },
+  "extreme_corners": {
+    "55kg_195cm": {
+      "weight_kg": 55,
+      "height_cm": 195,
+      "pooled_rmse": 24.19147181539224,
+      "n_frames": 49002,
+      "trial_rmse_mean": 26.386455092585994,
+      "trial_rmse_sd": 7.0649038120789704
+    },
+    "95kg_160cm": {
+      "weight_kg": 95,
+      "height_cm": 160,
+      "pooled_rmse": 23.8134180315202,
+      "n_frames": 49002,
+      "trial_rmse_mean": 26.113851805891546,
+      "trial_rmse_sd": 7.2929684397637535
+    }
+  },
+  "verdict": "with the GBM correction the sweep is an order of magnitude LESS sensitive (mass SD 0.833 N·m / CV 3.38%; height SD 0.879 / 3.60%), so the manuscript's 4.2/8.3% and 1.8/3.6% cannot have come from the corrected pipeline either.",
+  "elapsed_s": 23.632952213287354
+}

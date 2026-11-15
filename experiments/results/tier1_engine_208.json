@@ -1,0 +1,64 @@
+{
+ "scope": {
+  "splits": [
+   "AB06_split1",
+   "AB06_split2"
+  ],
+  "trials": 208,
+  "frames": 96107,
+  "composition": "57 level-ground walking (split1) + 151 ramp (split2)"
+ },
+ "window": "max(5, min(11, n)), polyorder=3",
+ "window_usage": {
+  "11": 624
+ },
+ "aggregate": {
+  "knee_angle_r": {
+   "n_trials": 208,
+   "n_frames": 96107,
+   "rmse_mean": 0.0821,
+   "rmse_std": 0.0957,
+   "mae_mean": 0.0331,
+   "mae_std": 0.0218,
+   "r_mean": 0.999952,
+   "r_std": 0.000269,
+   "icc_mean": 1.0,
+   "pct_within_0_5deg_mean": 99.4,
+   "pct_within_1_0deg_mean": 99.8,
+   "pool_rmse": 0.0107
+  },
+  "ankle_angle_r": {
+   "n_trials": 208,
+   "n_frames": 96107,
+   "rmse_mean": 0.1227,
+   "rmse_std": 0.1099,
+   "mae_mean": 0.0558,
+   "mae_std": 0.0298,
+   "r_mean": 0.99975,
+   "r_std": 0.000637,
+   "icc_mean": 0.999998,
+   "pct_within_0_5deg_mean": 99.1,
+   "pct_within_1_0deg_mean": 99.7,
+   "pool_rmse": 0.0123
+  },
+  "hip_flexion_r": {
+   "n_trials": 208,
+   "n_frames": 96107,
+   "rmse_mean": 0.1608,
+   "rmse_std": 0.2627,
+   "mae_mean": 0.0576,
+   "mae_std": 0.0587,
+   "r_mean": 0.998689,
+   "r_std": 0.00973,
+   "icc_mean": 0.999995,
+   "pct_within_0_5deg_mean": 98.8,
+   "pct_within_1_0deg_mean": 99.4,
+   "pool_rmse": 0.0301
+  }
+ },
+ "paper_claimed_rmse": {
+  "knee_angle_r": 0.12,
+  "ankle_angle_r": 0.22,
+  "hip_flexion_r": 0.21
+ }
+}

@@ -1,0 +1,226 @@
+{
+  "sections": [
+    [
+      "1",
+      "",
+      1757
+    ],
+    [
+      "2",
+      "Keywords:",
+      8293
+    ],
+    [
+      "3",
+      "Introduction",
+      8706
+    ],
+    [
+      "4",
+      "Materials and Methods",
+      17038
+    ],
+    [
+      "4.1",
+      "Dataset and Preprocessing",
+      17071
+    ],
+    [
+      "4.2",
+      "Biomechanical Pipeline (BiomechEngine)",
+      22022
+    ],
+    [
+      "4.3",
+      "Tier 1 Assessment: Kinematic Processing Fidelity",
+      28813
+    ],
+    [
+      "4.4",
+      "Tier 2 Assessment: Torque Waveform Analysis",
+      30412
+    ],
+    [
+      "4.5",
+      "Tier 3: Clinical Face Validity",
+      32517
+    ],
+    [
+      "4.6",
+      "Statistical Analysis",
+      35904
+    ],
+    [
+      "4.7",
+      "Note on the Within-Trial Agreement Metric",
+      38248
+    ],
+    [
+      "4.8",
+      "GRF Estimation Validation",
+      39819
+    ],
+    [
+      "4.9",
+      "Reproducibility",
+      40763
+    ],
+    [
+      "4.10",
+      "Ablation Design: Separating the Physical and Learned Contributions",
+      42098
+    ],
+    [
+      "4.11",
+      "Sensitivity Analysis: Anthropometric Robustness",
+      44659
+    ],
+    [
+      "5",
+      "Results",
+      46374
+    ],
+    [
+      "5.1",
+      "Tier 1: Kinematic Processing Fidelity",
+      46393
+    ],
+    [
+      "5.2",
+      "Tier 2: Torque Waveform Analysis",
+      48043
+    ],
+    [
+      "5.3",
+      "Tier 3: Clinical Face Validity",
+      56310
+    ],
+    [
+      "5.4",
+      "Sensitivity Analysis: Anthropometric Robustness",
+      62825
+    ],
+    [
+      "5.5",
+      "GRF Estimation Against Instrumented Treadmill Reference",
+      63777
+    ],
+    [
+      "5.6",
+      "Markerless-Compatible Kinematic Noise Robustness",
+      66140
+    ],
+    [
+      "5.7",
+      "Ablation: Physical Backbone Versus Learned Correction",
+      69476
+    ],
+    [
+      "5.8",
+      "Does the Correction Transfer Across Subjects?",
+      77942
+    ],
+    [
+      "6",
+      "Discussion",
+      81263
+    ],
+    [
+      "6.1",
+      "Comparison with existing markerless pipelines",
+      86413
+    ],
+    [
+      "6.2",
+      "Statistical Paradox and Operational Boundaries",
+      87871
+    ],
+    [
+      "6.3",
+      "Proposed Future Clinical Integration Pathway",
+      100735
+    ],
+    [
+      "6.4",
+      "Cross-Subject Generalisability of the Physical Model",
+      101857
+    ],
+    [
+      "6.5",
+      "Training--Evaluation Data Considerations",
+      105628
+    ],
+    [
+      "6.6",
+      "Additional Limitations",
+      106497
+    ],
+    [
+      "6.7",
+      "Ethnicity and Population Mismatch",
+      112441
+    ],
+    [
+      "6.8",
+      "Future Directions: Clinical Translation Trajectory",
+      113793
+    ],
+    [
+      "7",
+      "Conclusion",
+      118977
+    ],
+    [
+      "8",
+      "Ethics Statement",
+      123072
+    ],
+    [
+      "9",
+      "Conflict of Interest",
+      123603
+    ],
+    [
+      "10",
+      "Author Contributions",
+      123810
+    ],
+    [
+      "11",
+      "Funding",
+      124349
+    ],
+    [
+      "12",
+      "Acknowledgments",
+      124489
+    ],
+    [
+      "13",
+      "Data Availability Statement",
+      125043
+    ]
+  ],
+  "hard_section_refs": [],
+  "missing_files": [
+    "06_split0_dynamics.csv",
+    "06_split0_kinematics.csv",
+    "_analysis.json",
+    "_analysis.py",
+    "_baseline.py",
+    "_behavior.json",
+    "_behavior.py",
+    "_control.py",
+    "_definitions.py",
+    "_dynamics.csv",
+    "_features.py",
+    "_gbm.py",
+    "_heldout.pkl",
+    "_kinematics.csv",
+    "_model.py",
+    "_noise.py",
+    "_numbers.py",
+    "heldout.pkl",
+    "lock.txt"
+  ]
+}

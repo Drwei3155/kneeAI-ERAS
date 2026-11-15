@@ -1,0 +1,81 @@
+{
+  "description": "Noise sensitivity: Gaussian noise (degrees) added to knee_angle_r, RMSE computed between BiomechEngine+GBM estimated torque and inverse dynamics ground truth.",
+  "patient": {
+    "weight": 74.8,
+    "height": 180.0,
+    "age": 28,
+    "gender": "男",
+    "weeks_post_op": 52.0,
+    "surgery_type": "其他"
+  },
+  "eval_splits": [
+    "AB06_split0",
+    "AB06_split1"
+  ],
+  "torque_peak_threshold_Nm": 150,
+  "noise_sigmas_deg": [
+    0,
+    1,
+    2,
+    5
+  ],
+  "n_trials_processed": 97,
+  "n_trial_variant_errors": 13,
+  "trial_errors": [
+    "AB06_split0/trial_12: peak GT 152.9 > 150 N·m",
+    "AB06_split0/trial_44: peak GT 257.7 > 150 N·m",
+    "AB06_split1/trial_0: peak GT 435.1 > 150 N·m",
+    "AB06_split1/trial_12: peak GT 181.6 > 150 N·m",
+    "AB06_split1/trial_15: peak GT 264.4 > 150 N·m",
+    "AB06_split1/trial_2: peak GT 161.3 > 150 N·m",
+    "AB06_split1/trial_3: peak GT 294.2 > 150 N·m",
+    "AB06_split1/trial_35: peak GT 653.3 > 150 N·m",
+    "AB06_split1/trial_40: peak GT 222.7 > 150 N·m",
+    "AB06_split1/trial_45: peak GT 187.0 > 150 N·m",
+    "AB06_split1/trial_5: peak GT 174.1 > 150 N·m",
+    "AB06_split1/trial_6: peak GT 184.8 > 150 N·m",
+    "AB06_split1/trial_9: peak GT 178.6 > 150 N·m"
+  ],
+  "results": {
+    "0": {
+      "n_trials": 97,
+      "rmse_mean": 30.231,
+      "rmse_std": 9.877,
+      "rmse_median": 30.656,
+      "rmse_q25": 21.628,
+      "rmse_q75": 37.797,
+      "rmse_increase_vs_baseline": 0.0,
+      "rmse_increase_pct": 0.0
+    },
+    "1": {
+      "n_trials": 97,
+      "rmse_mean": 29.857,
+      "rmse_std": 8.72,
+      "rmse_median": 29.777,
+      "rmse_q25": 22.805,
+      "rmse_q75": 36.161,
+      "rmse_increase_vs_baseline": -0.374,
+      "rmse_increase_pct": -1.24
+    },
+    "2": {
+      "n_trials": 97,
+      "rmse_mean": 30.824,
+      "rmse_std": 6.989,
+      "rmse_median": 30.826,
+      "rmse_q25": 25.667,
+      "rmse_q75": 34.826,
+      "rmse_increase_vs_baseline": 0.594,
+      "rmse_increase_pct": 1.96
+    },
+    "5": {
+      "n_trials": 97,
+      "rmse_mean": 37.327,
+      "rmse_std": 6.875,
+      "rmse_median": 37.616,
+      "rmse_q25": 31.959,
+      "rmse_q75": 41.5,
+      "rmse_increase_vs_baseline": 7.096,
+      "rmse_increase_pct": 23.47
+    }
+  }
+}

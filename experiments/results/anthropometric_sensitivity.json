@@ -1,0 +1,1061 @@
+{
+  "meta": {
+    "purpose": "Re-run the anthropometric sensitivity analysis described in Supplementary S5 / main.tex:181, which had no script or JSON in the repository.",
+    "script": "experiments/anthropometric_sensitivity_recompute.py",
+    "protocol_source": "Supplementary S5 (supplementary.tex:100-128): mass 55-95 kg in 5 kg steps, height 1.60-1.95 m in 0.05 m steps, uncorrected physical model, all 97 evaluation trials, RMSE relative to the AB06 baseline reference",
+    "baseline_subject": {
+      "weight": 74.8,
+      "height": 180.0,
+      "age": 28,
+      "gender": "男",
+      "weeks_post_op": 52.0,
+      "surgery_type": "其他"
+    },
+    "eval_splits": [
+      "AB06_split0",
+      "AB06_split1"
+    ],
+    "n_eval_trials": 97,
+    "n_eval_frames": 49002,
+    "correction_model": null,
+    "mass_values_kg": [
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95
+    ],
+    "height_values_cm": [
+      160,
+      165,
+      170,
+      175,
+      180,
+      185,
+      190,
+      195
+    ],
+    "n_grid_conditions": 72,
+    "rmse_definition": "pooled frame-level RMSE between uncorrected physical knee moment and reference (-dynamics knee_angle_r), frames with reference != 0",
+    "baseline_pooled_rmse": 51.56777348126602,
+    "cross_check_uncorrected_baseline_json": 51.56777348126601,
+    "cross_check_uncorrected_trial_mean_json": 53.22,
+    "baseline_trial_level": {
+      "mean": 53.22071178160383,
+      "sd": 15.527495469745409,
+      "n": 97
+    }
+  },
+  "mass_sweep_fixed_height_180": {
+    "label": "body mass 55-95 kg (5 kg steps), height fixed at 180 cm",
+    "conditions": [
+      39.57763785344075,
+      42.508224270235864,
+      45.51302566737724,
+      48.57827232858451,
+      51.693212723731996,
+      54.84938106498565,
+      58.04005192074789,
+      61.25983441827381,
+      64.50436931856358
+    ],
+    "delta_vs_baseline": [
+      -11.990135627825275,
+      -9.05954921103016,
+      -6.054747813888781,
+      -2.9895011526815125,
+      0.1254392424659727,
+      3.2816075837196266,
+      6.472278439481869,
+      9.692060937007788,
+      12.936595837297553
+    ],
+    "rmse_stats_across_conditions": {
+      "n_conditions": 9,
+      "mean": 51.83600106288237,
+      "sd_ddof0": 8.060569229913497,
+      "sd_ddof1": 8.549524744043193,
+      "cv_pct_ddof0": 15.55013709513433,
+      "cv_pct_ddof1": 16.493411082524954,
+      "min": 39.57763785344075,
+      "max": 64.50436931856358,
+      "range": 24.926731465122828,
+      "half_range": 12.463365732561414,
+      "mean_abs_dev_from_mean": 6.957696104675882
+    },
+    "mean_abs_delta": 6.955768427266504,
+    "sd_delta_ddof0": 8.060569229913499,
+    "max_abs_delta": 12.936595837297553,
+    "range_delta": 24.926731465122828,
+    "cv_of_rmse_pct": 15.55013709513433,
+    "cv_of_delta_pct": 15.550137095134335,
+    "paper_values": {
+      "delta_Nm": 4.2,
+      "cv_pct": 8.3
+    },
+    "verdict": {
+      "paper_delta": 4.2,
+      "paper_cv_pct": 8.3,
+      "candidates": {
+        "sd_of_rmse_across_conditions": {
+          "delta": 8.060569229913497,
+          "cv_pct": 15.55013709513433
+        },
+        "sd_of_rmse_across_conditions_ddof1": {
+          "delta": 8.549524744043193,
+          "cv_pct": 16.493411082524954
+        },
+        "mean_abs_delta": {
+          "delta": 6.955768427266504,
+          "cv_pct": 15.550137095134335
+        },
+        "half_range": {
+          "delta": 12.463365732561414,
+          "cv_pct": 15.55013709513433
+        },
+        "range": {
+          "delta": 24.926731465122828,
+          "cv_pct": 15.55013709513433
+        },
+        "sd_grid_averaged": {
+          "delta": 7.92431489638386,
+          "cv_pct": 15.475143103297249
+        }
+      },
+      "closest_candidate": "mean_abs_delta",
+      "closest_delta": 6.955768427266504,
+      "closest_cv_pct": 15.550137095134335,
+      "delta_abs_error": 2.7557684272665037,
+      "cv_abs_error_pct_points": 7.250137095134335,
+      "consistent_with_paper": false
+    }
+  },
+  "height_sweep_fixed_mass_74_8": {
+    "label": "height 160-195 cm (5 cm steps), mass fixed at 74.8 kg",
+    "conditions": [
+      46.448736681638174,
+      47.71678007179443,
+      48.99307955984799,
+      50.27695045623441,
+      51.56777348126602,
+      52.864987676962905,
+      54.168084151962475,
+      55.47660055944328
+    ],
+    "delta_vs_baseline": [
+      -5.11903679962785,
+      -3.8509934094715916,
+      -2.5746939214180316,
+      -1.2908230250316137,
+      0.0,
+      1.2972141956968812,
+      2.6003106706964516,
+      3.9088270781772536
+    ],
+    "rmse_stats_across_conditions": {
+      "n_conditions": 8,
+      "mean": 50.93912407989371,
+      "sd_ddof0": 2.955750109715329,
+      "sd_ddof1": 3.1598297804212137,
+      "cv_pct_ddof0": 5.802514595813396,
+      "cv_pct_ddof1": 6.20314902836823,
+      "min": 46.448736681638174,
+      "max": 55.47660055944328,
+      "range": 9.027863877805103,
+      "half_range": 4.513931938902552,
+      "mean_abs_dev_from_mean": 2.580237387514959
+    },
+    "mean_abs_delta": 2.580237387514959,
+    "sd_delta_ddof0": 2.955750109715329,
+    "max_abs_delta": 5.11903679962785,
+    "range_delta": 9.027863877805103,
+    "cv_of_rmse_pct": 5.802514595813396,
+    "cv_of_delta_pct": 5.802514595813396,
+    "paper_values": {
+      "delta_Nm": 1.8,
+      "cv_pct": 3.6
+    },
+    "verdict": {
+      "paper_delta": 1.8,
+      "paper_cv_pct": 3.6,
+      "candidates": {
+        "sd_of_rmse_across_conditions": {
+          "delta": 2.955750109715329,
+          "cv_pct": 5.802514595813396
+        },
+        "sd_of_rmse_across_conditions_ddof1": {
+          "delta": 3.1598297804212137,
+          "cv_pct": 6.20314902836823
+        },
+        "mean_abs_delta": {
+          "delta": 2.580237387514959,
+          "cv_pct": 5.802514595813396
+        },
+        "half_range": {
+          "delta": 4.513931938902552,
+          "cv_pct": 5.802514595813396
+        },
+        "range": {
+          "delta": 9.027863877805103,
+          "cv_pct": 5.802514595813396
+        },
+        "sd_grid_averaged": {
+          "delta": 2.958868036938166,
+          "cv_pct": 5.778279497232674
+        }
+      },
+      "closest_candidate": "mean_abs_delta",
+      "closest_delta": 2.580237387514959,
+      "closest_cv_pct": 5.802514595813396,
+      "delta_abs_error": 0.7802373875149591,
+      "cv_abs_error_pct_points": 2.2025145958133963,
+      "consistent_with_paper": false
+    }
+  },
+  "mass_sweep_averaged_over_heights": {
+    "label": "body mass sweep, averaged over all 8 heights",
+    "conditions": [
+      39.16162976568462,
+      42.03781860117185,
+      44.98868141007134,
+      48.00047933541501,
+      51.062453650561054,
+      54.166111898319876,
+      57.30469326727881,
+      60.4727688466793,
+      63.66594196970241
+    ],
+    "delta_vs_baseline": [
+      -12.4061437155814,
+      -9.529954880094174,
+      -6.579092071194687,
+      -3.5672941458510152,
+      -0.5053198307049698,
+      2.598338417053853,
+      5.736919786012784,
+      8.904995365413278,
+      12.098168488436386
+    ],
+    "rmse_stats_across_conditions": {
+      "n_conditions": 9,
+      "mean": 51.206730971653805,
+      "sd_ddof0": 7.92431489638386,
+      "sd_ddof1": 8.405005199235902,
+      "cv_pct_ddof0": 15.475143103297249,
+      "cv_pct_ddof1": 16.413867942260577,
+      "min": 39.16162976568462,
+      "max": 63.66594196970241,
+      "range": 24.504312204017786,
+      "half_range": 12.252156102008893,
+      "mean_abs_dev_from_mean": 6.840576021192259
+    },
+    "mean_abs_delta": 6.880691855593616,
+    "sd_delta_ddof0": 7.9243148963838586,
+    "max_abs_delta": 12.4061437155814,
+    "range_delta": 24.504312204017786,
+    "cv_of_rmse_pct": 15.475143103297249,
+    "cv_of_delta_pct": 15.475143103297246
+  },
+  "height_sweep_averaged_over_masses": {
+    "label": "height sweep, averaged over all 9 masses",
+    "conditions": [
+      46.71163597676605,
+      47.98100912548409,
+      49.258631055865926,
+      50.543831046513766,
+      51.83600106288237,
+      53.13458911526063,
+      54.4390933821837,
+      55.74905700827392
+    ],
+    "delta_vs_baseline": [
+      -4.856137504499976,
+      -3.5867643557819306,
+      -2.309142425400097,
+      -1.0239424347522572,
+      0.26822758161634397,
+      1.566815633994608,
+      2.871319900917676,
+      4.181283527007899
+    ],
+    "rmse_stats_across_conditions": {
+      "n_conditions": 8,
+      "mean": 51.20673097165381,
+      "sd_ddof0": 2.958868036938166,
+      "sd_ddof1": 3.1631629848282863,
+      "cv_pct_ddof0": 5.778279497232674,
+      "cv_pct_ddof1": 6.177240618190016,
+      "min": 46.71163597676605,
+      "max": 55.74905700827392,
+      "range": 9.037421031507876,
+      "half_range": 4.518710515753938,
+      "mean_abs_dev_from_mean": 2.5829541704963486
+    },
+    "mean_abs_delta": 2.5829541704963486,
+    "sd_delta_ddof0": 2.958868036938166,
+    "max_abs_delta": 4.856137504499976,
+    "range_delta": 9.037421031507876,
+    "cv_of_rmse_pct": 5.778279497232674,
+    "cv_of_delta_pct": 5.778279497232674
+  },
+  "extreme_corners": {
+    "values": {
+      "55kg_195cm": {
+        "rmse": 42.24432187940942,
+        "delta_vs_baseline": -9.323451601856604,
+        "delta_pct": -18.07999642498373
+      },
+      "95kg_160cm": {
+        "rmse": 57.7274356968537,
+        "delta_vs_baseline": 6.15966221558768,
+        "delta_pct": 11.944789933242733
+      },
+      "55kg_160cm": {
+        "rmse": 36.13731706181031,
+        "delta_vs_baseline": -15.430456419455716,
+        "delta_pct": -29.922673363164346
+      },
+      "95kg_195cm": {
+        "rmse": 69.64109803537544,
+        "delta_vs_baseline": 18.073324554109412,
+        "delta_pct": 35.047711650135994
+      }
+    },
+    "max_abs_delta_over_whole_grid": 18.073324554109412,
+    "paper_values": {
+      "max_delta_Nm": 6.1,
+      "max_delta_pct": 12.0,
+      "corners_named": [
+        "55 kg / 1.95 m",
+        "95 kg / 1.60 m"
+      ]
+    }
+  },
+  "grid": [
+    {
+      "weight_kg": 55.0,
+      "height_cm": 160.0,
+      "pooled_rmse": 36.13731706181031,
+      "n_frames": 49002,
+      "trial_rmse_mean": 37.31008514100972,
+      "trial_rmse_sd": 11.712958340075172,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 55.0,
+      "height_cm": 165.0,
+      "pooled_rmse": 36.98318787051065,
+      "n_frames": 49002,
+      "trial_rmse_mean": 38.15654835116258,
+      "trial_rmse_sd": 11.966790107819575,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 55.0,
+      "height_cm": 170.0,
+      "pooled_rmse": 37.83898775858027,
+      "n_frames": 49002,
+      "trial_rmse_mean": 39.01824146255265,
+      "trial_rmse_sd": 12.214670776214325,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 55.0,
+      "height_cm": 175.0,
+      "pooled_rmse": 38.70401880593011,
+      "n_frames": 49002,
+      "trial_rmse_mean": 39.89417583011465,
+      "trial_rmse_sd": 12.456822386053922,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 55.0,
+      "height_cm": 180.0,
+      "pooled_rmse": 39.57763785344075,
+      "n_frames": 49002,
+      "trial_rmse_mean": 40.78340052567989,
+      "trial_rmse_sd": 12.69354667703576,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 55.0,
+      "height_cm": 185.0,
+      "pooled_rmse": 40.45925206959306,
+      "n_frames": 49002,
+      "trial_rmse_mean": 41.685007888166936,
+      "trial_rmse_sd": 12.925198162459528,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 55.0,
+      "height_cm": 190.0,
+      "pooled_rmse": 41.348314826202426,
+      "n_frames": 49002,
+      "trial_rmse_mean": 42.59813749042567,
+      "trial_rmse_sd": 13.152161993232676,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 55.0,
+      "height_cm": 195.0,
+      "pooled_rmse": 42.24432187940942,
+      "n_frames": 49002,
+      "trial_rmse_mean": 43.521978577324404,
+      "trial_rmse_sd": 13.374836387852444,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 60.0,
+      "height_cm": 160.0,
+      "pooled_rmse": 38.6381802744348,
+      "n_frames": 49002,
+      "trial_rmse_mean": 39.81744557013363,
+      "trial_rmse_sd": 12.446078853022723,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 60.0,
+      "height_cm": 165.0,
+      "pooled_rmse": 39.592050436391666,
+      "n_frames": 49002,
+      "trial_rmse_mean": 40.78759436482852,
+      "trial_rmse_sd": 12.705765523289408,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 60.0,
+      "height_cm": 170.0,
+      "pooled_rmse": 40.55547701277479,
+      "n_frames": 49002,
+      "trial_rmse_mean": 41.772522821419855,
+      "trial_rmse_sd": 12.959438828433713,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 60.0,
+      "height_cm": 175.0,
+      "pooled_rmse": 41.527751317295454,
+      "n_frames": 49002,
+      "trial_rmse_mean": 42.77111540031787,
+      "trial_rmse_sd": 13.207598531504082,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 60.0,
+      "height_cm": 180.0,
+      "pooled_rmse": 42.508224270235864,
+      "n_frames": 49002,
+      "trial_rmse_mean": 43.782326880655,
+      "trial_rmse_sd": 13.450761617226464,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 60.0,
+      "height_cm": 185.0,
+      "pooled_rmse": 43.496301012843055,
+      "n_frames": 49002,
+      "trial_rmse_mean": 44.805183811807964,
+      "trial_rmse_sd": 13.68944216305479,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 60.0,
+      "height_cm": 190.0,
+      "pooled_rmse": 44.4914359929322,
+      "n_frames": 49002,
+      "trial_rmse_mean": 45.83878408221931,
+      "trial_rmse_sd": 13.924137040795978,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 60.0,
+      "height_cm": 195.0,
+      "pooled_rmse": 45.49312849246699,
+      "n_frames": 49002,
+      "trial_rmse_mean": 46.8822950288165,
+      "trial_rmse_sd": 14.155316371531217,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 65.0,
+      "height_cm": 160.0,
+      "pooled_rmse": 41.21722431881878,
+      "n_frames": 49002,
+      "trial_rmse_mean": 42.441955490243494,
+      "trial_rmse_sd": 13.137706313556635,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 65.0,
+      "height_cm": 165.0,
+      "pooled_rmse": 42.27816710572677,
+      "n_frames": 49002,
+      "trial_rmse_mean": 43.534374241716144,
+      "trial_rmse_sd": 13.403816090702268,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 65.0,
+      "height_cm": 170.0,
+      "pooled_rmse": 43.348242958247326,
+      "n_frames": 49002,
+      "trial_rmse_mean": 44.64078002507757,
+      "trial_rmse_sd": 13.664538793883427,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 65.0,
+      "height_cm": 175.0,
+      "pooled_rmse": 44.42674413064685,
+      "n_frames": 49002,
+      "trial_rmse_mean": 45.760005228402164,
+      "trial_rmse_sd": 13.92051182816182,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 65.0,
+      "height_cm": 180.0,
+      "pooled_rmse": 45.51302566737724,
+      "n_frames": 49002,
+      "trial_rmse_mean": 46.89097834053164,
+      "trial_rmse_sd": 14.172337926088415,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 65.0,
+      "height_cm": 185.0,
+      "pooled_rmse": 46.60649926371306,
+      "n_frames": 49002,
+      "trial_rmse_mean": 48.03271977976102,
+      "trial_rmse_sd": 14.420575706804053,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 65.0,
+      "height_cm": 190.0,
+      "pooled_rmse": 47.70662774271766,
+      "n_frames": 49002,
+      "trial_rmse_mean": 49.18433652511827,
+      "trial_rmse_sd": 14.665734950945687,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 65.0,
+      "height_cm": 195.0,
+      "pooled_rmse": 48.81292009332306,
+      "n_frames": 49002,
+      "trial_rmse_mean": 50.34501606566857,
+      "trial_rmse_sd": 14.908275243038624,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 70.0,
+      "height_cm": 160.0,
+      "pooled_rmse": 43.86066006468801,
+      "n_frames": 49002,
+      "trial_rmse_mean": 45.16249528211137,
+      "trial_rmse_sd": 13.796402181271828,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 70.0,
+      "height_cm": 165.0,
+      "pooled_rmse": 45.02771427966796,
+      "n_frames": 49002,
+      "trial_rmse_mean": 46.37516702825257,
+      "trial_rmse_sd": 14.070903923349638,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 70.0,
+      "height_cm": 170.0,
+      "pooled_rmse": 46.20345604058848,
+      "n_frames": 49002,
+      "trial_rmse_mean": 47.60087895650237,
+      "trial_rmse_sd": 14.340977197909147,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 70.0,
+      "height_cm": 175.0,
+      "pooled_rmse": 47.387186722428254,
+      "n_frames": 49002,
+      "trial_rmse_mean": 48.838468715560936,
+      "trial_rmse_sd": 14.607285576366992,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 70.0,
+      "height_cm": 180.0,
+      "pooled_rmse": 48.57827232858451,
+      "n_frames": 49002,
+      "trial_rmse_mean": 50.08688546204915,
+      "trial_rmse_sd": 14.870425481146063,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 70.0,
+      "height_cm": 185.0,
+      "pooled_rmse": 49.776136787488554,
+      "n_frames": 49002,
+      "trial_rmse_mean": 51.34518080774482,
+      "trial_rmse_sd": 15.130926442337833,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 70.0,
+      "height_cm": 190.0,
+      "pooled_rmse": 50.98025598772444,
+      "n_frames": 49002,
+      "trial_rmse_mean": 52.61249963696338,
+      "trial_rmse_sd": 15.389254036069646,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 70.0,
+      "height_cm": 195.0,
+      "pooled_rmse": 52.19015247214979,
+      "n_frames": 49002,
+      "trial_rmse_mean": 53.8880711691637,
+      "trial_rmse_sd": 15.645814385067148,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 75.0,
+      "height_cm": 160.0,
+      "pooled_rmse": 46.557520737326584,
+      "n_frames": 49002,
+      "trial_rmse_mean": 47.961344439379346,
+      "trial_rmse_sd": 14.43132052215795,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 75.0,
+      "height_cm": 165.0,
+      "pooled_rmse": 47.829754087312104,
+      "n_frames": 49002,
+      "trial_rmse_mean": 49.29212695758293,
+      "trial_rmse_sd": 14.71663929884489,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 75.0,
+      "height_cm": 170.0,
+      "pooled_rmse": 49.110225649204295,
+      "n_frames": 49002,
+      "trial_rmse_mean": 50.63497439851698,
+      "trial_rmse_sd": 14.998574942900355,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 75.0,
+      "height_cm": 175.0,
+      "pooled_rmse": 50.39825139546095,
+      "n_frames": 49002,
+      "trial_rmse_mean": 51.98876455403693,
+      "trial_rmse_sd": 15.277748107529655,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 75.0,
+      "height_cm": 180.0,
+      "pooled_rmse": 51.693212723731996,
+      "n_frames": 49002,
+      "trial_rmse_mean": 53.35249311177223,
+      "trial_rmse_sd": 15.554697451305813,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 75.0,
+      "height_cm": 185.0,
+      "pooled_rmse": 52.99454935561496,
+      "n_frames": 49002,
+      "trial_rmse_mean": 54.72526133227014,
+      "trial_rmse_sd": 15.829886568287334,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 75.0,
+      "height_cm": 190.0,
+      "pooled_rmse": 54.301753071960896,
+      "n_frames": 49002,
+      "trial_rmse_mean": 56.106264562461185,
+      "trial_rmse_sd": 16.103711676982833,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 75.0,
+      "height_cm": 195.0,
+      "pooled_rmse": 55.614362183876665,
+      "n_frames": 49002,
+      "trial_rmse_mean": 57.49478173568397,
+      "trial_rmse_sd": 16.376509381243782,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 80.0,
+      "height_cm": 160.0,
+      "pooled_rmse": 49.29903942509692,
+      "n_frames": 49002,
+      "trial_rmse_mean": 50.82411094115964,
+      "trial_rmse_sd": 15.050443185151734,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 80.0,
+      "height_cm": 165.0,
+      "pooled_rmse": 50.67557974235484,
+      "n_frames": 49002,
+      "trial_rmse_mean": 52.27098610195219,
+      "trial_rmse_sd": 15.348944143187424,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 80.0,
+      "height_cm": 170.0,
+      "pooled_rmse": 52.05991651194566,
+      "n_frames": 49002,
+      "trial_rmse_mean": 53.728991019677785,
+      "trial_rmse_sd": 15.64505818837765,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 80.0,
+      "height_cm": 175.0,
+      "pooled_rmse": 53.45138378761927,
+      "n_frames": 49002,
+      "trial_rmse_mean": 55.197060776904465,
+      "trial_rmse_sd": 15.939328729380245,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 80.0,
+      "height_cm": 180.0,
+      "pooled_rmse": 54.84938106498565,
+      "n_frames": 49002,
+      "trial_rmse_mean": 56.674248621223015,
+      "trial_rmse_sd": 16.232214493347826,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 80.0,
+      "height_cm": 185.0,
+      "pooled_rmse": 56.25336592038114,
+      "n_frames": 49002,
+      "trial_rmse_mean": 58.15971188795612,
+      "trial_rmse_sd": 16.524100138655818,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 80.0,
+      "height_cm": 190.0,
+      "pooled_rmse": 57.66284756171115,
+      "n_frames": 49002,
+      "trial_rmse_mean": 59.65269943931852,
+      "trial_rmse_sd": 16.815306245092877,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 80.0,
+      "height_cm": 195.0,
+      "pooled_rmse": 59.077381172464385,
+      "n_frames": 49002,
+      "trial_rmse_mean": 61.15254056631596,
+      "trial_rmse_sd": 17.106098403231428,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 85.0,
+      "height_cm": 160.0,
+      "pooled_rmse": 52.07816389238499,
+      "n_frames": 49002,
+      "trial_rmse_mean": 53.739305283579604,
+      "trial_rmse_sd": 15.66006867894857,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 85.0,
+      "height_cm": 165.0,
+      "pooled_rmse": 53.55821199185481,
+      "n_frames": 49002,
+      "trial_rmse_mean": 55.30047857863491,
+      "trial_rmse_sd": 15.973836290212796,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 85.0,
+      "height_cm": 170.0,
+      "pooled_rmse": 55.045629089325146,
+      "n_frames": 49002,
+      "trial_rmse_mean": 56.871916699492935,
+      "trial_rmse_sd": 16.286103707208003,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 85.0,
+      "height_cm": 175.0,
+      "pooled_rmse": 56.53976937289489,
+      "n_frames": 49002,
+      "trial_rmse_mean": 58.45261792652082,
+      "trial_rmse_sd": 16.597325087821275,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 85.0,
+      "height_cm": 180.0,
+      "pooled_rmse": 58.04005192074789,
+      "n_frames": 49002,
+      "trial_rmse_mean": 60.04169544327575,
+      "trial_rmse_sd": 16.907874258017284,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 85.0,
+      "height_cm": 185.0,
+      "pooled_rmse": 59.54595319070423,
+      "n_frames": 49002,
+      "trial_rmse_mean": 61.63836259276766,
+      "trial_rmse_sd": 17.218056824675887,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 85.0,
+      "height_cm": 190.0,
+      "pooled_rmse": 61.05700047729729,
+      "n_frames": 49002,
+      "trial_rmse_mean": 63.24192005244625,
+      "trial_rmse_sd": 17.52812083852755,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 85.0,
+      "height_cm": 195.0,
+      "pooled_rmse": 62.572766203021196,
+      "n_frames": 49002,
+      "trial_rmse_mean": 64.85174472771384,
+      "trial_rmse_sd": 17.838266027089148,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 90.0,
+      "height_cm": 160.0,
+      "pooled_rmse": 54.88918231948033,
+      "n_frames": 49002,
+      "trial_rmse_mean": 56.6978119553309,
+      "trial_rmse_sd": 16.264890987179175,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 90.0,
+      "height_cm": 165.0,
+      "pooled_rmse": 56.47201470352227,
+      "n_frames": 49002,
+      "trial_rmse_mean": 58.37173190983224,
+      "trial_rmse_sd": 16.595670425665727,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 90.0,
+      "height_cm": 170.0,
+      "pooled_rmse": 58.06180661279997,
+      "n_frames": 49002,
+      "trial_rmse_mean": 60.05513061217505,
+      "trial_rmse_sd": 16.925709236238593,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 90.0,
+      "height_cm": 175.0,
+      "pooled_rmse": 59.657933416322756,
+      "n_frames": 49002,
+      "trial_rmse_mean": 61.74706925898963,
+      "trial_rmse_sd": 17.25537260563631,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 90.0,
+      "height_cm": 180.0,
+      "pooled_rmse": 61.25983441827381,
+      "n_frames": 49002,
+      "trial_rmse_mean": 63.44671893492321,
+      "trial_rmse_sd": 17.584953202634583,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 90.0,
+      "height_cm": 185.0,
+      "pooled_rmse": 62.867005284619964,
+      "n_frames": 49002,
+      "trial_rmse_mean": 65.15334587753226,
+      "trial_rmse_sd": 17.91468343414588,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 90.0,
+      "height_cm": 190.0,
+      "pooled_rmse": 64.47899147603697,
+      "n_frames": 49002,
+      "trial_rmse_mean": 66.86629885798189,
+      "trial_rmse_sd": 18.244745839450513,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 90.0,
+      "height_cm": 195.0,
+      "pooled_rmse": 66.09538254237833,
+      "n_frames": 49002,
+      "trial_rmse_mean": 68.58499838626695,
+      "trial_rmse_sd": 18.575281829006737,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 95.0,
+      "height_cm": 160.0,
+      "pooled_rmse": 57.7274356968537,
+      "n_frames": 49002,
+      "trial_rmse_mean": 59.69239303940132,
+      "trial_rmse_sd": 16.868281683238866,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 95.0,
+      "height_cm": 165.0,
+      "pooled_rmse": 59.41240191201573,
+      "n_frames": 49002,
+      "trial_rmse_mean": 61.47773482170083,
+      "trial_rmse_sd": 17.21749454558387,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 95.0,
+      "height_cm": 170.0,
+      "pooled_rmse": 61.103937869327424,
+      "n_frames": 49002,
+      "trial_rmse_mean": 63.27184617268278,
+      "trial_rmse_sd": 17.566602500689854,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 95.0,
+      "height_cm": 175.0,
+      "pooled_rmse": 62.801440470025405,
+      "n_frames": 49002,
+      "trial_rmse_mean": 65.0738479170499,
+      "trial_rmse_sd": 17.91588793928884,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 95.0,
+      "height_cm": 180.0,
+      "pooled_rmse": 64.50436931856358,
+      "n_frames": 49002,
+      "trial_rmse_mean": 66.8829650687568,
+      "trial_rmse_sd": 18.26556986121022,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 95.0,
+      "height_cm": 185.0,
+      "pooled_rmse": 66.21223915238767,
+      "n_frames": 49002,
+      "trial_rmse_mean": 68.69851248177098,
+      "trial_rmse_sd": 18.61581552267476,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 95.0,
+      "height_cm": 190.0,
+      "pooled_rmse": 67.92461330307033,
+      "n_frames": 49002,
+      "trial_rmse_mean": 70.51988268104363,
+      "trial_rmse_sd": 18.966750078670156,
+      "n_trials": 97,
+      "is_baseline": false
+    },
+    {
+      "weight_kg": 95.0,
+      "height_cm": 195.0,
+      "pooled_rmse": 69.64109803537544,
+      "n_frames": 49002,
+      "trial_rmse_mean": 72.34653553269101,
+      "trial_rmse_sd": 19.318464528950656,
+      "n_trials": 97,
+      "is_baseline": false
+    }
+  ],
+  "elapsed_s": 13.250017642974854
+}

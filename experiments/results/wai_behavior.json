@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "n_trials": 97,
+    "purpose": "behavioural test of the paper's WAI formula"
+  },
+  "rows": [
+    {
+      "perturbation": "baseline (unperturbed)",
+      "wai_paper": 0.9926329057486428,
+      "icc21": 0.14360521855829764,
+      "pearson_r": 0.22638765293943858
+    },
+    {
+      "perturbation": "T1 circular shift 25%",
+      "wai_paper": 0.9888394979235696,
+      "icc21": -0.06931494350935556,
+      "pearson_r": -0.07873393287646244
+    },
+    {
+      "perturbation": "T1 circular shift 50%",
+      "wai_paper": 0.9913920177902154,
+      "icc21": 0.09660270256355465,
+      "pearson_r": 0.16360977009482242
+    },
+    {
+      "perturbation": "T4 time reversal",
+      "wai_paper": 0.9886840735738769,
+      "icc21": -0.06051079982574165,
+      "pearson_r": -0.09600789482894798
+    },
+    {
+      "perturbation": "T5 phase randomised (same spectrum)",
+      "wai_paper": 0.9908089112543085,
+      "icc21": 0.05204070816720566,
+      "pearson_r": 0.07358159459843651
+    },
+    {
+      "perturbation": "T2 amplitude x0.5",
+      "wai_paper": 0.991931832908322,
+      "icc21": 0.09395169503430185,
+      "pearson_r": 0.22638765293943858
+    },
+    {
+      "perturbation": "T3 offset +20 N.m",
+      "wai_paper": 0.9938069956094525,
+      "icc21": 0.11536899127999976,
+      "pearson_r": 0.22638765293943855
+    }
+  ],
+  "sensitivity": [
+    {
+      "perturbation": "T1 circular shift 25%",
+      "delta_wai": 0.003793407825073203,
+      "delta_icc": 0.21292016206765318
+    },
+    {
+      "perturbation": "T1 circular shift 50%",
+      "delta_wai": 0.0012408879584274723,
+      "delta_icc": 0.04700251599474299
+    },
+    {
+      "perturbation": "T4 time reversal",
+      "delta_wai": 0.003948832174765937,
+      "delta_icc": 0.20411601838403928
+    },
+    {
+      "perturbation": "T5 phase randomised (same spectrum)",
+      "delta_wai": 0.0018239944943343467,
+      "delta_icc": 0.09156451039109198
+    },
+    {
+      "perturbation": "T2 amplitude x0.5",
+      "delta_wai": 0.0007010728403208377,
+      "delta_icc": 0.04965352352399578
+    },
+    {
+      "perturbation": "T3 offset +20 N.m",
+      "delta_wai": -0.0011740898608096906,
+      "delta_icc": 0.028236227278297873
+    }
+  ],
+  "verdict": {
+    "wai_detects_time_disruption": false,
+    "delta_wai_shift50": 0.0012408879584274723,
+    "delta_wai_reversal": 0.003948832174765937,
+    "delta_icc_shift50": 0.04700251599474299,
+    "delta_icc_reversal": 0.20411601838403928
+  }
+}

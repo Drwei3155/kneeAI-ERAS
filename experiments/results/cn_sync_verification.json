@@ -1,0 +1,486 @@
+{
+  "total": 80,
+  "passed": 80,
+  "results": [
+    {
+      "item": 1,
+      "check": "AB07 RMSE = 30.91 存在",
+      "pass": true,
+      "detail": "x8"
+    },
+    {
+      "item": 1,
+      "check": "AB07 RMSE 旧值 46.01 已清除",
+      "pass": true,
+      "detail": "x0 (已豁免缺陷披露 1 处)"
+    },
+    {
+      "item": 1,
+      "check": "AB07 峰值高估 +36% 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 1,
+      "check": "AB07 旧峰值高估 +103% 已清除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 1,
+      "check": "AB07 峰值估计 85.6 (新) 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 1,
+      "check": "AB07 峰值估计 127.3 (旧) 已清除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "AB06 ICC(2,1) = 0.144 存在",
+      "pass": true,
+      "detail": "x15"
+    },
+    {
+      "item": 2,
+      "check": "AB06 旧 WAI 0.993 已清除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "AB07 ICC(2,1) = 0.055 存在",
+      "pass": true,
+      "detail": "x11"
+    },
+    {
+      "item": 2,
+      "check": "AB06 物理 ICC 0.107 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "旧 WAI 0.995/0.996 已清除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "废弃指标名 'WAI' 已清除",
+      "pass": true,
+      "detail": "x0"
+    },
+    {
+      "item": 2,
+      "check": "'波形一致性指数' 已清除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "「时序跨受试者保留」论断已删除 (变体 1)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称两受试者 ICC 均≈0.99",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称 ICC 高度一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称波形捕捉具受试者独立性",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称捕捉了参考时域波形结构",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称时域波形结构稳定",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称波形时间一致性优异",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称波形一致性大幅超过基线",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称 ICC 得以保持",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "指标更正说明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "消融设计",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "消融结果",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "跨受试者迁移",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "消融表 tab:ablation_cn",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "迁移表 tab:transfer_cn",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "MDC 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "MDC 量纲限定 (不可与肌力缺损直接比较)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "GRF 验证小节存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "GRF 帧锁定周期如实描述",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "GRF 从不归零已说明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "H/Q 来源说明 (峰值屈/伸之比)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "H/Q 非独立测量已说明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 5,
+      "check": "图片路径全部为 ../../../figures/",
+      "pass": true,
+      "detail": "../../../figures/ x7"
+    },
+    {
+      "item": 5,
+      "check": "全部图片文件可达",
+      "pass": true,
+      "detail": "7 个"
+    },
+    {
+      "item": 6,
+      "check": "PDF 已生成",
+      "pass": true,
+      "detail": "35 页"
+    },
+    {
+      "item": 6,
+      "check": "无未定义引用/标签警告",
+      "pass": true,
+      "detail": "警告 0"
+    },
+    {
+      "item": 6,
+      "check": "无任何已废弃数值",
+      "pass": true,
+      "detail": "全清 (已豁免缺陷披露 1 处)"
+    },
+    {
+      "item": 1,
+      "check": "AB07 RMSE = 30.91 存在",
+      "pass": true,
+      "detail": "x7"
+    },
+    {
+      "item": 1,
+      "check": "AB07 RMSE 旧值 46.01 已清除",
+      "pass": true,
+      "detail": "x0 (已豁免缺陷披露 1 处)"
+    },
+    {
+      "item": 1,
+      "check": "AB07 峰值高估 +36% 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 1,
+      "check": "AB07 旧峰值高估 +103% 已清除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 1,
+      "check": "AB07 峰值估计 85.6 (新) 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 1,
+      "check": "AB07 峰值估计 127.3 (旧) 已清除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "AB06 ICC(2,1) = 0.144 存在",
+      "pass": true,
+      "detail": "x11"
+    },
+    {
+      "item": 2,
+      "check": "AB06 旧 WAI 0.993 已清除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "AB07 ICC(2,1) = 0.055 存在",
+      "pass": true,
+      "detail": "x7"
+    },
+    {
+      "item": 2,
+      "check": "AB06 物理 ICC 0.107 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "旧 WAI 0.995/0.996 已清除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "废弃指标名 'WAI' 已清除",
+      "pass": true,
+      "detail": "x0"
+    },
+    {
+      "item": 2,
+      "check": "'波形一致性指数' 已清除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "「时序跨受试者保留」论断已删除 (变体 1)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称两受试者 ICC 均≈0.99",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称 ICC 高度一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称波形捕捉具受试者独立性",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称捕捉了参考时域波形结构",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称时域波形结构稳定",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称波形时间一致性优异",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称波形一致性大幅超过基线",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 2,
+      "check": "无残留论断: 称 ICC 得以保持",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "指标更正说明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "消融设计",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "消融结果",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "跨受试者迁移",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "消融表 tab:ablation_cn",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 3,
+      "check": "迁移表 tab:transfer_cn",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "MDC 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "MDC 量纲限定 (不可与肌力缺损直接比较)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "GRF 验证小节存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "GRF 帧锁定周期如实描述",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "GRF 从不归零已说明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "H/Q 来源说明 (峰值屈/伸之比)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 4,
+      "check": "H/Q 非独立测量已说明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "item": 5,
+      "check": "图片路径全部为 ../../../figures/",
+      "pass": true,
+      "detail": "../../../figures/ x7"
+    },
+    {
+      "item": 5,
+      "check": "全部图片文件可达",
+      "pass": true,
+      "detail": "7 个"
+    },
+    {
+      "item": 6,
+      "check": "PDF 已生成",
+      "pass": true,
+      "detail": "24 页"
+    },
+    {
+      "item": 6,
+      "check": "无未定义引用/标签警告",
+      "pass": true,
+      "detail": "警告 0"
+    },
+    {
+      "item": 6,
+      "check": "无任何已废弃数值",
+      "pass": true,
+      "detail": "全清 (已豁免缺陷披露 1 处)"
+    }
+  ]
+}

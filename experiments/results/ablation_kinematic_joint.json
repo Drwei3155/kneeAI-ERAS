@@ -1,0 +1,395 @@
+{
+  "meta": {
+    "purpose": "Recompute the arithmetic sum of per-feature permutation importances for the 13 kinematic descriptors and measure their JOINT permutation importance, to decide what the manuscript's 22.85 N·m refers to.",
+    "script": "experiments/ablation_kinematic_joint.py",
+    "data_cache": "experiments\\results\\_engine_feature_cache.npz",
+    "train_splits": [
+      "AB06_split2",
+      "AB06_split3",
+      "AB06_split4"
+    ],
+    "eval_splits": [
+      "AB06_split0",
+      "AB06_split1"
+    ],
+    "n_train_trials": 358,
+    "n_train_frames": 156592,
+    "n_fit_frames": 125274,
+    "n_importance_frames": 15658,
+    "n_perm_repeats": 10,
+    "seed": 42,
+    "model": "HistGradientBoostingRegressor(max_iter=200, max_depth=6, learning_rate=0.05, min_samples_leaf=5, l2_regularization=0.1, early_stopping=True, validation_fraction=0.1, n_iter_no_change=15, random_state=42)",
+    "scoring": "neg_root_mean_squared_error (dRMSE = RMSE_permuted - RMSE_baseline)",
+    "baseline_rmse_importance_subset": 18.29430462953029,
+    "reproduction_of_existing_json_max_abs_dev": 0.0,
+    "n_iter_": 200
+  },
+  "per_feature_permutation_importance": [
+    {
+      "feature": "omega*sign(angle)",
+      "index": 5,
+      "is_physics": false,
+      "dRMSE_mean": 0.0,
+      "dRMSE_sd": 0.0
+    },
+    {
+      "feature": "sin(angle)",
+      "index": 1,
+      "is_physics": false,
+      "dRMSE_mean": -0.0003250281202689109,
+      "dRMSE_sd": 0.0
+    },
+    {
+      "feature": "omega_direction",
+      "index": 12,
+      "is_physics": false,
+      "dRMSE_mean": -0.004507685164433539,
+      "dRMSE_sd": 0.0013304771180755728
+    },
+    {
+      "feature": "cos(angle)",
+      "index": 2,
+      "is_physics": false,
+      "dRMSE_mean": -0.13297595273841373,
+      "dRMSE_sd": 0.0044410896493264265
+    },
+    {
+      "feature": "omega",
+      "index": 3,
+      "is_physics": false,
+      "dRMSE_mean": -0.3094980671493623,
+      "dRMSE_sd": 0.02360390723279712
+    },
+    {
+      "feature": "angle*omega/100",
+      "index": 9,
+      "is_physics": false,
+      "dRMSE_mean": -0.7488434566754745,
+      "dRMSE_sd": 0.030305299945787807
+    },
+    {
+      "feature": "sin(2*angle)",
+      "index": 13,
+      "is_physics": false,
+      "dRMSE_mean": -1.4087018849694473,
+      "dRMSE_sd": 0.03333894750284606
+    },
+    {
+      "feature": "vel_pos",
+      "index": 14,
+      "is_physics": false,
+      "dRMSE_mean": -1.4546332495304288,
+      "dRMSE_sd": 0.028250019349453506
+    },
+    {
+      "feature": "GRF/100",
+      "index": 11,
+      "is_physics": true,
+      "dRMSE_mean": -1.4733336410573117,
+      "dRMSE_sd": 0.04363660162598648
+    },
+    {
+      "feature": "angle",
+      "index": 0,
+      "is_physics": false,
+      "dRMSE_mean": -2.1941384853101913,
+      "dRMSE_sd": 0.02806076104839864
+    },
+    {
+      "feature": "|omega|",
+      "index": 4,
+      "is_physics": false,
+      "dRMSE_mean": -2.444707482226968,
+      "dRMSE_sd": 0.04999663873775865
+    },
+    {
+      "feature": "alpha",
+      "index": 6,
+      "is_physics": false,
+      "dRMSE_mean": -2.867243673918379,
+      "dRMSE_sd": 0.08033772930589515
+    },
+    {
+      "feature": "hip_angle",
+      "index": 7,
+      "is_physics": false,
+      "dRMSE_mean": -5.016603587927563,
+      "dRMSE_sd": 0.08333683981933598
+    },
+    {
+      "feature": "ankle_angle",
+      "index": 8,
+      "is_physics": false,
+      "dRMSE_mean": -5.151429194066786,
+      "dRMSE_sd": 0.07724784120226225
+    },
+    {
+      "feature": "M_net",
+      "index": 10,
+      "is_physics": true,
+      "dRMSE_mean": -36.9090876112172,
+      "dRMSE_sd": 0.32115005630983595
+    }
+  ],
+  "individual_sum": {
+    "n_kinematic": 13,
+    "sum_signed": -21.733607747797713,
+    "sum_abs": 21.733607747797713,
+    "sum_positive_only": 0.0,
+    "note": "all 13 per-feature dRMSE values are negative (permutation increases RMSE), so the signed sum is -21.7336 and the absolute-value sum is +21.7336; they differ only in sign. The manuscript reports |dRMSE|, so the comparable number is 21.73",
+    "M_net_single": -36.9090876112172,
+    "GRF_single": -1.4733336410573117
+  },
+  "joint_permutation": {
+    "definition_same_rows": "one row permutation applied simultaneously to all 13 kinematic columns -> preserves between-feature covariance, destroys only the association with the target",
+    "definition_independent": "each kinematic column permuted independently -> also destroys between-feature covariance",
+    "kinematic_13_same_rows_mean": 15.642180456094966,
+    "kinematic_13_same_rows_sd": 0.13645059927641662,
+    "kinematic_13_same_rows_repeats": [
+      15.626390769077826,
+      15.633891541131245,
+      15.872271882807897,
+      15.607902408674935,
+      15.911750439549042,
+      15.57353067101553,
+      15.522103245502667,
+      15.515864470101437,
+      15.668566432823898,
+      15.48953270026519
+    ],
+    "kinematic_13_independent_mean": 14.006142797401074,
+    "kinematic_13_independent_sd": 0.08366242542916656,
+    "physics_2_same_rows_mean": 39.59354170483963,
+    "physics_2_same_rows_sd": 0.23679992565522878,
+    "all15_same_rows_mean": 47.95299029680365,
+    "all15_same_rows_sd": 0.20000681068781173,
+    "seed_sensitivity_same_rows": {
+      "0": 15.606377711385269,
+      "1": 15.550492421114509,
+      "7": 15.557491227595637,
+      "2024": 15.63804979727801
+    }
+  },
+  "ratios": {
+    "M_net_over_joint_permutation": 2.359587125005683,
+    "M_net_over_arithmetic_sum": 1.6982494595246036,
+    "M_net_over_strongest_single": 7.16482479342386,
+    "paper_implied_ratio_36_91_over_22_85": 1.6153172866520786,
+    "joint_over_arithmetic_sum": 0.7197231420393148
+  },
+  "candidates_for_22_85": {
+    "arithmetic_sum_13_kinematic_holdout": 21.733607747797713,
+    "arithmetic_sum_13_kinematic_fit_subset": 22.990887578128305,
+    "joint_permutation_13_kinematic_same_rows": 15.642180456094966,
+    "joint_permutation_13_kinematic_independent": 14.006142797401074,
+    "arithmetic_sum_13_kinematic_eval_subject": 3.9989772782620276,
+    "joint_permutation_2_physics_same_rows": 39.59354170483963,
+    "joint_permutation_all15_same_rows": 47.95299029680365,
+    "arithmetic_sum_13_plus_GRF": 23.206941388855025,
+    "arithmetic_sum_all15": 60.116029000072224,
+    "M_net_single_feature": 36.9090876112172
+  },
+  "candidate_ranking_by_abs_diff": [
+    {
+      "candidate": "arithmetic_sum_13_kinematic_fit_subset",
+      "value": 22.990887578128305,
+      "abs_diff_from_22.85": 0.14088757812830366
+    },
+    {
+      "candidate": "arithmetic_sum_13_plus_GRF",
+      "value": 23.206941388855025,
+      "abs_diff_from_22.85": 0.3569413888550237
+    },
+    {
+      "candidate": "arithmetic_sum_13_kinematic_holdout",
+      "value": 21.733607747797713,
+      "abs_diff_from_22.85": 1.1163922522022887
+    },
+    {
+      "candidate": "joint_permutation_13_kinematic_same_rows",
+      "value": 15.642180456094966,
+      "abs_diff_from_22.85": 7.207819543905035
+    },
+    {
+      "candidate": "joint_permutation_13_kinematic_independent",
+      "value": 14.006142797401074,
+      "abs_diff_from_22.85": 8.843857202598928
+    },
+    {
+      "candidate": "M_net_single_feature",
+      "value": 36.9090876112172,
+      "abs_diff_from_22.85": 14.059087611217201
+    },
+    {
+      "candidate": "joint_permutation_2_physics_same_rows",
+      "value": 39.59354170483963,
+      "abs_diff_from_22.85": 16.74354170483963
+    },
+    {
+      "candidate": "arithmetic_sum_13_kinematic_eval_subject",
+      "value": 3.9989772782620276,
+      "abs_diff_from_22.85": 18.851022721737973
+    },
+    {
+      "candidate": "joint_permutation_all15_same_rows",
+      "value": 47.95299029680365,
+      "abs_diff_from_22.85": 25.102990296803647
+    },
+    {
+      "candidate": "arithmetic_sum_all15",
+      "value": 60.116029000072224,
+      "abs_diff_from_22.85": 37.26602900007222
+    }
+  ],
+  "provenance_of_22_85": {
+    "paper_claim": {
+      "combined_contribution_Nm": 22.85,
+      "implied_ratio_Mnet_over_22_85": 1.615,
+      "paper_text_ratio": 1.6
+    },
+    "recomputed_arithmetic_sum": -21.733607747797713,
+    "recomputed_joint_permutation": 15.642180456094966,
+    "matches_arithmetic_sum": false,
+    "matches_joint_permutation": false,
+    "closest_candidate": "arithmetic_sum_13_kinematic_fit_subset",
+    "documentary_evidence": {
+      "file": "experiments/ablation_linear_baseline.py",
+      "location": "module docstring, lines 5-8",
+      "quote": "置换重要性显示 M_net 的 |ΔRMSE| = 37.92 N·m, 是 13 个运动学特征之和 (22.85) 的 1.7 倍, 是最强单个运动学特征的 7 倍以上。",
+      "reading": "22.85 is quoted there together with M_net = 37.92; the persisted run in ablation_engine_features.json gives M_net = 36.91 and sum13 = 21.73. Both numbers moved when the pipeline was re-run, but only M_net/5.15 were updated in the manuscript, so 22.85 is best explained as a legacy value from that earlier run."
+    },
+    "raw_feature_path_test": {
+      "hypothesis": "22.85 N·m was computed on the OLDER (raw-feature) training path rather than on the engine-feature path that produced 36.91 / 5.15",
+      "model_M_net_dRMSE": -38.006267782468555,
+      "sum_13_kinematic_dRMSE": -20.492044380067465,
+      "matches_22_85": false,
+      "per_feature": [
+        {
+          "feature": "sin(angle)",
+          "index": 1,
+          "is_physics": false,
+          "dRMSE_mean": 1.0906233809038213e-05,
+          "dRMSE_sd": 4.069207649267559e-05
+        },
+        {
+          "feature": "omega*sign(omega)",
+          "index": 5,
+          "is_physics": false,
+          "dRMSE_mean": 0.0,
+          "dRMSE_sd": 0.0
+        },
+        {
+          "feature": "omega_direction",
+          "index": 12,
+          "is_physics": false,
+          "dRMSE_mean": 0.0,
+          "dRMSE_sd": 0.0
+        },
+        {
+          "feature": "cos(angle)",
+          "index": 2,
+          "is_physics": false,
+          "dRMSE_mean": -0.09941594599619705,
+          "dRMSE_sd": 0.00966290088979562
+        },
+        {
+          "feature": "omega",
+          "index": 3,
+          "is_physics": false,
+          "dRMSE_mean": -0.3797490917371249,
+          "dRMSE_sd": 0.015010771350305447
+        },
+        {
+          "feature": "angle*omega/100",
+          "index": 9,
+          "is_physics": false,
+          "dRMSE_mean": -0.5980729833161454,
+          "dRMSE_sd": 0.020212009476027755
+        },
+        {
+          "feature": "GRF/100",
+          "index": 11,
+          "is_physics": true,
+          "dRMSE_mean": -1.0631453723388664,
+          "dRMSE_sd": 0.027090597968977507
+        },
+        {
+          "feature": "alpha",
+          "index": 6,
+          "is_physics": false,
+          "dRMSE_mean": -1.2276736485411663,
+          "dRMSE_sd": 0.04364792113702567
+        },
+        {
+          "feature": "vel_pos",
+          "index": 14,
+          "is_physics": false,
+          "dRMSE_mean": -1.4028560513973887,
+          "dRMSE_sd": 0.043271125802419916
+        },
+        {
+          "feature": "sin(2*angle)",
+          "index": 13,
+          "is_physics": false,
+          "dRMSE_mean": -1.7377090972967029,
+          "dRMSE_sd": 0.040242688082161145
+        },
+        {
+          "feature": "angle",
+          "index": 0,
+          "is_physics": false,
+          "dRMSE_mean": -1.831938453754017,
+          "dRMSE_sd": 0.05954197263474641
+        },
+        {
+          "feature": "|omega|",
+          "index": 4,
+          "is_physics": false,
+          "dRMSE_mean": -2.3730165082400374,
+          "dRMSE_sd": 0.03855205509749023
+        },
+        {
+          "feature": "hip_angle",
+          "index": 7,
+          "is_physics": false,
+          "dRMSE_mean": -4.81362879180589,
+          "dRMSE_sd": 0.04072263034887263
+        },
+        {
+          "feature": "ankle_angle",
+          "index": 8,
+          "is_physics": false,
+          "dRMSE_mean": -6.027994714216604,
+          "dRMSE_sd": 0.05718811887800964
+        },
+        {
+          "feature": "M_net",
+          "index": 10,
+          "is_physics": true,
+          "dRMSE_mean": -38.006267782468555,
+          "dRMSE_sd": 0.29532228758883505
+        }
+      ]
+    },
+    "verdict": "22.85 N·m 既不是联合置换值 (15.64 N·m), 也不是逐特征算术和 (-21.73 N·m)。在可复现的口径中没有任何组合等于 22.85 (最接近的是拟合子集上的算术和 -22.99 与 |M_net|−独立联合置换 22.90, 两者都差约 0.05–0.15 N·m, 且都不是论文所述口径)。代码库内的间接证据 (ablation_linear_baseline.py 文档字符串同时引用 M_net=37.92 与 22.85) 表明 22.85 属于一次更早的分析运行, 该次运行的逐特征数值从未落盘, 因此 22.85 无法复现, 只能判定为『来源不明/疑似陈旧值』。"
+  },
+  "verdicts": {
+    "22_85_is_joint_permutation": false,
+    "22_85_is_arithmetic_sum": false,
+    "22_85_reproducible": false,
+    "ratio_1_6_reproducible_with_joint_permutation": false,
+    "ratio_1_6_reproducible_with_arithmetic_sum": false,
+    "correct_ratio_if_joint_permutation": 2.359587125005683,
+    "correct_ratio_if_arithmetic_sum": 1.6982494595246036
+  },
+  "cross_checks": {
+    "model_A_holdout_subject_rmse_all_frames": 21.83126416935801,
+    "model_A_holdout_subject_rmse_json_masked": 21.859455024472744,
+    "frame_mask_note": "the JSON value is computed on the 49,002 frames with reference != 0; the value here uses all 49,196 frames. Same model, different frame mask, so a small difference (0.03 N·m) is expected.",
+    "fit_subset_importance_sum_kin": -22.990887578128305,
+    "fit_subset_M_net": -37.14567147962158,
+    "eval_subject_importance_sum_kin": -3.9989772782620276,
+    "eval_subject_M_net": -23.720911594527852
+  },
+  "elapsed_s": 85.27338743209839
+}

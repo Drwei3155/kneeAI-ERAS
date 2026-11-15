@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "purpose": "definition-level audit (the layer previous verifiers lacked)"
+  },
+  "scan": [
+    {
+      "pattern": "ICC(2,1) 声明",
+      "n_occurrences": 41
+    },
+    {
+      "pattern": "Koo & Li 引用",
+      "n_occurrences": 0
+    },
+    {
+      "pattern": "WAI 命名",
+      "n_occurrences": 0
+    },
+    {
+      "pattern": "Bland-Altman",
+      "n_occurrences": 14
+    },
+    {
+      "pattern": "LoA",
+      "n_occurrences": 7
+    },
+    {
+      "pattern": "MDC",
+      "n_occurrences": 7
+    }
+  ],
+  "checks": [
+    {
+      "claim": "AB06 trial RMSE mean",
+      "manuscript": 26.78,
+      "independent_recompute": 26.778559113069264,
+      "tol": 0.01,
+      "match": true,
+      "source": "per_trial",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 trial RMSE SD",
+      "manuscript": 7.38,
+      "independent_recompute": 7.375793593775703,
+      "tol": 0.01,
+      "match": true,
+      "source": "per_trial",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 trial MAE mean",
+      "manuscript": 20.69,
+      "independent_recompute": 20.68943993826915,
+      "tol": 0.01,
+      "match": true,
+      "source": "per_trial",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 trial r mean",
+      "manuscript": 0.226,
+      "independent_recompute": 0.22638765293943855,
+      "tol": 0.001,
+      "match": true,
+      "source": "per_trial",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 per-trial BA bias mean",
+      "manuscript": 3.811,
+      "independent_recompute": 3.811223395152013,
+      "tol": 0.01,
+      "match": true,
+      "source": "per_trial",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 abs BA bias mean",
+      "manuscript": 13.926,
+      "independent_recompute": 13.926014228994626,
+      "tol": 0.01,
+      "match": true,
+      "source": "per_trial",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 peak_est mean",
+      "manuscript": 55.9,
+      "independent_recompute": 55.90699769184716,
+      "tol": 0.1,
+      "match": true,
+      "source": "per_trial",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 peak_gt mean",
+      "manuscript": 75.9,
+      "independent_recompute": 75.90879137352938,
+      "tol": 0.1,
+      "match": true,
+      "source": "per_trial",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 pooled RMSE (frame-wtd)",
+      "manuscript": 24.533,
+      "independent_recompute": 24.533082063642905,
+      "tol": 0.01,
+      "match": true,
+      "source": "per_trial",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 peak underestimation %",
+      "manuscript": 26.4,
+      "independent_recompute": 26.34977229878168,
+      "tol": 0.1,
+      "match": true,
+      "source": "derived",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "GBM improvement %",
+      "manuscript": 49.7,
+      "independent_recompute": 49.684224059921334,
+      "tol": 0.1,
+      "match": true,
+      "source": "derived",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 baseline overestimation %",
+      "manuscript": 87.0,
+      "independent_recompute": 87.48353096179183,
+      "tol": 0.5,
+      "match": true,
+      "source": "derived",
+      "definition_status": "ok",
+      "note": ""
+    },
+    {
+      "claim": "AB06 within-trial ICC(2,1) (corrected)",
+      "manuscript": 0.144,
+      "independent_recompute": 0.14360521855829764,
+      "tol": 0.001,
+      "match": true,
+      "source": "standard ICC(2,1)",
+      "definition_status": "ok",
+      "note": "manuscript now reports the standard ICC(2,1)"
+    },
+    {
+      "claim": "retired variance-ratio index absent from manuscript",
+      "manuscript": null,
+      "independent_recompute": 0.9926329057486428,
+      "tol": null,
+      "match": true,
+      "source": "main.tex scan",
+      "definition_status": "ok",
+      "note": "the retired index (value 0.9926) must not appear in the manuscript; it is retained only in Methods 2.7 as a documented correction"
+    },
+    {
+      "claim": "AB07 RMSE (corrected manuscript)",
+      "manuscript": 30.91,
+      "independent_recompute": 30.909376412581793,
+      "tol": 0.01,
+      "match": true,
+      "source": "55 kg/165 cm/female",
+      "definition_status": "ok",
+      "note": "manuscript now uses AB07's own anthropometrics"
+    },
+    {
+      "claim": "AB07 peak overestimation % (corrected)",
+      "manuscript": 36.0,
+      "independent_recompute": 36.30398984433283,
+      "tol": 0.5,
+      "match": true,
+      "source": "55 kg/165 cm/female",
+      "definition_status": "ok",
+      "note": "manuscript now reports +36%"
+    },
+    {
+      "claim": "defective AB07 values absent from manuscript",
+      "manuscript": null,
+      "independent_recompute": 46.01384531491236,
+      "tol": null,
+      "match": true,
+      "source": "main.tex scan",
+      "definition_status": "ok",
+      "note": "46.01 and 103% may appear only once each, inside the disclosed data-provenance limitation; the AB06-parameter run gave RMSE 46.01"
+    }
+  ],
+  "unverified": [
+    {
+      "item": "Tier 2 的独立逆动力学 (ID) 重算",
+      "why": "需 OpenSim 几何网格做模型预缩放, 而分发的数据集不含 Geometry 目录; getHeight() 报 'found no mesh shapes' 而失败, runPrescaledPipeline 无法启动",
+      "risk": "低 — 参考力矩的提取忠实性(逐帧 0 差)、量级合理性(峰值中位 71.3 N·m)均已核实; 且独立 IK 表明参考运动学的不确定度仅对应约 2-3 N·m 力矩, 为报告误差的 1/8-1/12"
+    }
+  ],
+  "resolved_unverified": [
+    {
+      "item": "Tier 1 的独立 IK 重算",
+      "status": "已完成",
+      "evidence": "自写阻尼最小二乘 IK (数值雅可比 + 线搜索), 从原始标记点轨迹求解; AB06 trial0 10 帧: 复现参考膝角 RMSE 2.213°, 髋 2.795°, 踝 0.146°; 标记点 RMS 残差 独立解 12.45 mm vs 参考解 14.50 mm",
+      "note": "参考解为正则化解而非最小二乘最优 (经时序平滑与人体测量先验约束), 属预期; 结果见 results/ik_independent_check.json"
+    },
+    {
+      "item": "numpy 2.x ABI 不兼容 (导致全部标记点 API 段错误)",
+      "status": "已修复",
+      "evidence": "nimblephysics 0.10.52 (2023 构建) 配 numpy 2.4.6 时段错误; 降到 numpy 1.26.4 后 MarkerFitter(skel, 66项map) 构造成功, numMarkers=66",
+      "note": "无需重新编译 nimblephysics; torch 2.14.1+cpu 与 scipy 1.17.1 在 numpy 1.26.4 下正常"
+    },
+    {
+      "item": "AB06 人体测量 (74.8 kg / 1.80 m / 男)",
+      "status": "已核实",
+      "evidence": "AB06 全部 5 个 b3d 头部均载明 biological_sex=male, height_m=1.80, mass_kg=74.8 — 与稿件一致",
+      "note": "头部 age_years 字段为 20 (两位受试者均如此, 属默认值), 稿件未报年龄, 无冲突"
+    },
+    {
+      "item": "Tier 1 运动学参考值 (kinematics.csv)",
+      "status": "已核实",
+      "evidence": "nimblephysics 直读 b3d processingPasses[0].pos, 4 个 trial × 23 DOF 逐帧最大差 0.000e+00; 110 个 trial 帧数配对、24 列齐全、关节角范围均在生理区间",
+      "note": "同时修正了 Tier 1 的数据范围 (实为 split1+split2 = 57 平地步行 + 151 坡道) 与滤波窗口 (实为 min(fps/2*2+1, 11) ≈ 55 ms), 三稿已同步"
+    },
+    {
+      "item": "Tier 2 力矩参考值 (dynamics.csv)",
+      "status": "已核实",
+      "evidence": "nimblephysics 直读 b3d processingPasses[-1].tau, 4 个 trial 逐帧最大差 0.000e+00; 110 个 trial 峰值中位 71.3 N·m, 符合平地步行范围",
+      "note": "TORQUE_PEAK_THRESH=150 N·m 剔除的 13 个 trial 其 knee ROM 仍在步行区间, 故剔除依据是力矩异常而非活动类型"
+    },
+    {
+      "item": "AB07 人体测量 (55 kg / 1.65 m / 女)",
+      "status": "部分核实",
+      "evidence": "AB07 全部 6 个 b3d 头部载明 height_m=1.65, mass_kg=55.3 — 与稿件一致 (稿件按 55 kg 使用, 差 0.3 kg)",
+      "note": "头部 biological_sex 字段记为 male, 与稿件'女性'不符; 该字段视为来源数据不可靠值, 稿件已就此声明, 且不进入任何分析"
+    },
+    {
+      "item": "AB06 活动标签 (哪些 trial 是平地步行)",
+      "status": "已核实",
+      "evidence": "b3d 头部保留 trial 名称: AB06 split0=53 个 levelground_cw, split1=57 个 levelground_ccw (合计 110, 与纳入数一致); split2/3 全为 ramp_*, split4 全为 stair_* (零平地步行)。AB07 split0=58, split1=54 个 levelground",
+      "note": "原稿'标签未保留、只能靠 ROM 代理筛选、纯度不可验证'的表述已删除并更正"
+    },
+    {
+      "item": "AB06 与 AB07 的 missingGRF 过滤是否一致",
+      "status": "已核实",
+      "evidence": "11 个 b3d 文件中逐帧 missing_GRF_reason 字段均为零缺失帧 (0.00%)",
+      "note": "两受试者适用同一 GRF 掩码"
+    }
+  ],
+  "defect_count": 0
+}
