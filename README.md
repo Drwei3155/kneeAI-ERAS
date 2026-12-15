@@ -35,9 +35,10 @@ See `experiments/reproduce.md`. The main entry points are:
 - `experiments/oracle_grf_experiment.py` — load substitution;
 - `experiments/ablation_calibration_route.py` — single-scalar calibration;
 - `experiments/sensitivity_peak_filter.py` — sensitivity to the peak-moment filter.
+- experiments/bootstrap_ci.py — trial-level bootstrap 95% CIs for the Tier-2 metrics.
 
 Python 3.8+; see `requirements.txt`.
 
 ## License
 
-The authors have not yet selected a license for this release. Until a license is added, all rights are reserved.
+This release is distributed under the MIT License. See LICENSE.

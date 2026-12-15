@@ -1,0 +1,39 @@
+{
+  "description": "Trial-level bootstrap 95% percentile CIs for AB06 held-out Tier-2 metrics",
+  "source": "results/per_trial_icc21.json",
+  "n_trials": 97,
+  "n_frames": 49002,
+  "n_boot": 10000,
+  "seed": 42,
+  "mean_per_trial_rmse_Nm": {
+    "mean": 26.778559113069264,
+    "sd": 7.375793593775703,
+    "ci95": [
+      25.345738717544464,
+      28.302316927157168
+    ]
+  },
+  "mean_within_trial_icc21": {
+    "mean": 0.14360521855829764,
+    "sd": 0.15135487998864397,
+    "ci95": [
+      0.11454361141888553,
+      0.17409055235626208
+    ]
+  },
+  "pooled_frame_rmse_Nm": {
+    "value": 24.533082063642905,
+    "ci95": [
+      23.09102754420962,
+      26.101402709353646
+    ]
+  },
+  "mean_per_trial_pearson_r": {
+    "mean": 0.22638765293943855,
+    "sd": 0.2082499647024868,
+    "ci95": [
+      0.1853717443944336,
+      0.2685375744967531
+    ]
+  }
+}
