@@ -3,7 +3,7 @@
 Code, analysis scripts, summary results and figure-generation scripts for the manuscript:
 
 > **Missing Load Information Does Not Explain the Amplitude Error of Electromyography-Free Knee Moment Estimation:
-> A Single-Subject Substitution Experiment with Seven-Subject Replication**
+> A Single-Subject Substitution with Seven-Subject Replication**
 
 ## Contents
 

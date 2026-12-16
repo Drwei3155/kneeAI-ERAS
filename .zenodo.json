@@ -1,0 +1,36 @@
+{
+  "title": "Missing Load Information Does Not Explain the Amplitude Error of Electromyography-Free Knee Moment Estimation: A Single-Subject Substitution with Seven-Subject Replication",
+  "creators": [
+    {
+      "name": "Liu, Xiaowei",
+      "affiliation": "Department of Orthopedic Surgery, Foshan Sanshui District People's Hospital, Foshan, China"
+    },
+    {
+      "name": "Lin, Yepeng",
+      "affiliation": "Department of Orthopedic Surgery, Foshan Sanshui District People's Hospital, Foshan, China"
+    },
+    {
+      "name": "Xu, Maosen",
+      "affiliation": "Department of Orthopedic Surgery, Foshan Sanshui District People's Hospital, Foshan, China"
+    },
+    {
+      "name": "Liu, Ziqing",
+      "affiliation": "Department of Orthopedic Surgery, Foshan Sanshui District People's Hospital, Foshan, China"
+    }
+  ],
+  "description": "Code, analysis scripts, summary results and figure-generation scripts for the manuscript. The release includes the BiomechEngine pipeline, frozen GBM correction models, figure-generation scripts, and derived summary results. Raw processed trial time series are not included and can be regenerated from the public AddBiomechanics data using the released extraction scripts. No patient or clinical data are included.",
+  "license": "MIT",
+  "keywords": [
+    "knee joint moment",
+    "musculoskeletal modelling",
+    "Hill-type model",
+    "gradient boosting",
+    "gait analysis",
+    "load substitution",
+    "amplitude calibration"
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "version": "v1.0-submission"
+}
